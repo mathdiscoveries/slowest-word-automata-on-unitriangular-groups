@@ -1,0 +1,119 @@
+{
+  "checks": [
+    {
+      "detail": "[2, 3, 4, 4, 5, 5, 5, 6] 6\nTrue False\n",
+      "name": "box_output",
+      "ok": true
+    },
+    {
+      "detail": "growth constant to the power n/2",
+      "name": "rate_factor",
+      "ok": true
+    },
+    {
+      "detail": "values for r = 1, 2, 3 and definition",
+      "name": "tau_values",
+      "ok": true
+    },
+    {
+      "detail": "[1, 1, 1, 2, 3, 6]",
+      "name": "first_example",
+      "ok": true
+    },
+    {
+      "detail": "x_i x_(i+1), eight sites, 4-by-4 matrices",
+      "name": "opening_example",
+      "ok": true
+    },
+    {
+      "detail": "[1, 1, 2, 4]",
+      "name": "second_example",
+      "ok": true
+    },
+    {
+      "detail": "72 full, 199 not full",
+      "name": "word_sample",
+      "ok": true
+    },
+    {
+      "detail": "81 cases",
+      "name": "whole_groups",
+      "ok": true
+    },
+    {
+      "detail": "34538 lists",
+      "name": "power_inequalities",
+      "ok": true
+    }
+  ],
+  "input_params": [],
+  "schema": "paper-numbers-v1",
+  "tables": {
+    "tau_table": "2 & 2 & 2 & 3 & 4 & 6 & 11 & 16 & 1.6180 & 2.078 \\\\\n2 & 4 & 4 & 6 & 7 & 11 & 19 & 27 & 1.3247 & 3.556 \\\\\n2 & 8 & 8 & 12 & 14 & 21 & 36 & 51 & 1.1673 & 6.464 \\\\\n3 & 3 & 3 & 4 & 5 & 7 & 12 & 17 & 1.6180 & 2.078 \\\\\n3 & 9 & 9 & 13 & 15 & 22 & 37 & 52 & 1.1673 & 6.464 \\\\\n5 & 5 & 5 & 7 & 8 & 12 & 20 & 28 & 1.3247 & 3.556 \\\\\n7 & 7 & 7 & 10 & 12 & 17 & 29 & 40 & 1.2207 & 5.014 \\\\"
+  },
+  "values": {
+    "coefficients": {
+      "auxiliary": false,
+      "key": "coefficients",
+      "note": "words of length 1 to 5 in three letters",
+      "ratio": null,
+      "raw": "363",
+      "tex": "363",
+      "word": "three hundred sixty-three"
+    },
+    "ex_full": {
+      "auxiliary": false,
+      "key": "ex_full",
+      "note": "steps of x_i x_(i+1)",
+      "ratio": null,
+      "raw": "14",
+      "tex": "14",
+      "word": "fourteen"
+    },
+    "ex_other": {
+      "auxiliary": false,
+      "key": "ex_other",
+      "note": "steps of x_i^-1 x_(i+1)",
+      "ratio": null,
+      "raw": "13",
+      "tex": "13",
+      "word": "thirteen"
+    },
+    "factor_two": {
+      "auxiliary": false,
+      "key": "factor_two",
+      "note": "rate factor for two sites",
+      "ratio": null,
+      "raw": "1.4404200904125566",
+      "tex": "1.440",
+      "word": null
+    },
+    "group_cases": {
+      "auxiliary": false,
+      "key": "group_cases",
+      "note": "pairs of a group with ring and a word",
+      "ratio": null,
+      "raw": "81",
+      "tex": "81",
+      "word": "eighty-one"
+    },
+    "sample_full": {
+      "auxiliary": false,
+      "key": "sample_full",
+      "note": "sampled full words",
+      "ratio": null,
+      "raw": "72",
+      "tex": "72",
+      "word": "seventy-two"
+    },
+    "sample_other": {
+      "auxiliary": false,
+      "key": "sample_other",
+      "note": "sampled words not full",
+      "ratio": null,
+      "raw": "199",
+      "tex": "199",
+      "word": "one hundred ninety-nine"
+    }
+  }
+}
