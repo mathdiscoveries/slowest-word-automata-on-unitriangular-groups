@@ -1,0 +1,118 @@
+{
+  "creators": [
+    {
+      "name": "Hughes, Tyler B.",
+      "orcid": "0000-0001-6221-9014"
+    }
+  ],
+  "title": "Slowest word automata on unitriangular groups",
+  "description": "For a prime p and n = p^k with k >= 1, put upper triangular matrices mod p, at least 2x2 and with 1s on the diagonal, on a ring of n sites. Update every site by one fixed product of nearby entries and their inverses. If p does not divide the exponent sum s of the rule, some start is never erased. If p divides s, every start is erased, within one min-plus time bound for all these rules. Suppose also that 9 divides s if p = n = 3. Then equality for all sizes is equivalent to equality for 3x3 matrices (p odd) or 4x4 matrices (p = 2). Three integers from the word decide this. Under the same assumptions, a rule missing the bound at any size is eventually faster by a constant factor. For p = n = 2 and the rule x_i x_(i+1), the bound follows from Berstel, Crochemore and Pin (1989). Lean proves all 13 compared statements. Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "apache-2.0",
+  "language": "eng",
+  "keywords": [
+    "Lean 4",
+    "formalized mathematics",
+    "theorem proving",
+    "cellular automata",
+    "extinction time",
+    "unitriangular groups",
+    "finite p-groups",
+    "free associative algebra",
+    "math.DS",
+    "math.GR",
+    "nlin.CG",
+    "MSC 2020: 37B15",
+    "MSC 2020: 68Q80",
+    "MSC 2020: 20D15"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://doi.org/10.5281/zenodo.25857243",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://mathdiscoveries.org/results/slowest-word-automata-on-unitriangular-groups",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.5802/jtnb.93",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1016/0012-365X(89)90302-6",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.4230/LIPIcs.STACS.2009.1856",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "arXiv:1004.4361",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "10.14495/jsiaml.18.29",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.10160456",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "arXiv:patt-sol/9701008",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:math/0108084",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2401.17502",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2610.41013",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "10.1007/BF01223745",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1080/00927879908826804",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1080/10236190802566509",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25055054",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "arXiv:2611.16746",
+      "relation": "references",
+      "scheme": "arxiv"
+    }
+  ],
+  "notes": "Unrefereed. Generated and checked by AI systems."
+}

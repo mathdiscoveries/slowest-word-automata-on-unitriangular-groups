@@ -1,0 +1,248 @@
+{
+  "inputs_sha256": {
+    "Challenge.lean": "ad1bb372a0525bceff615075191f65d6e14aa0ec1260e06a5edf5b824815454e",
+    "lake-manifest.json": "e459bc3ed9b716af5098f9ffff20054569c9ac1b79dd40fe5032ce1d4181ae23",
+    "lakefile.toml": "b91b633ebb8498807bc15cfdd413ee1fdc43c03ff6cd5a2d71b929a891181121",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  },
+  "kind": "fidelity-packet-record",
+  "open_problems": [],
+  "packet_file_sha256": "8234cc3934e2cbb98c6bbd654ceda30121c02940b253c29da7c1271c6a3e3bb2",
+  "rec": {
+    "footguns": [
+      {
+        "declaration": "OneSmallMatrixGroupDecidesWordCellularAutomata.IsFull",
+        "details": [
+          "HMod.hMod",
+          "HMod.hMod at Int"
+        ],
+        "kind": "modulo_operator"
+      },
+      {
+        "declaration": "OneSmallMatrixGroupDecidesWordCellularAutomata.corollary_two_site_power_rules",
+        "details": [
+          "HMod.hMod",
+          "HMod.hMod at Int"
+        ],
+        "kind": "modulo_operator"
+      },
+      {
+        "declaration": "OneSmallMatrixGroupDecidesWordCellularAutomata.extinctionTime",
+        "details": [
+          "iInf"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "OneSmallMatrixGroupDecidesWordCellularAutomata.growthRoot",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Nat"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "OneSmallMatrixGroupDecidesWordCellularAutomata.growthRoot",
+        "details": [
+          "InfSet.sInf"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "OneSmallMatrixGroupDecidesWordCellularAutomata.isUnitriangular_inv",
+        "details": [
+          "Inv.inv",
+          "Inv.inv at Units"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "OneSmallMatrixGroupDecidesWordCellularAutomata.minPlus",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Nat"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "OneSmallMatrixGroupDecidesWordCellularAutomata.minPlus",
+        "details": [
+          "InfSet.sInf"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "OneSmallMatrixGroupDecidesWordCellularAutomata.minPlus",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "OneSmallMatrixGroupDecidesWordCellularAutomata.minPlus.eq_def",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Nat"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "OneSmallMatrixGroupDecidesWordCellularAutomata.minPlus.eq_def",
+        "details": [
+          "InfSet.sInf"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "OneSmallMatrixGroupDecidesWordCellularAutomata.minPlus.eq_def",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "OneSmallMatrixGroupDecidesWordCellularAutomata.part4_rate_gap",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "OneSmallMatrixGroupDecidesWordCellularAutomata.part4_rate_gap",
+        "details": [
+          "Real.log"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "OneSmallMatrixGroupDecidesWordCellularAutomata.part5_four_divides",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "OneSmallMatrixGroupDecidesWordCellularAutomata.part5_four_divides",
+        "details": [
+          "Real.logb"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "OneSmallMatrixGroupDecidesWordCellularAutomata.recurrence_well_defined",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Nat"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "OneSmallMatrixGroupDecidesWordCellularAutomata.recurrence_well_defined",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "OneSmallMatrixGroupDecidesWordCellularAutomata.sub_add_index_lt",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Nat"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "OneSmallMatrixGroupDecidesWordCellularAutomata.sub_add_index_lt",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "OneSmallMatrixGroupDecidesWordCellularAutomata.sub_index_lt",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Nat"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "OneSmallMatrixGroupDecidesWordCellularAutomata.sub_index_lt",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "OneSmallMatrixGroupDecidesWordCellularAutomata.tau",
+        "details": [
+          "InfSet.sInf"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "OneSmallMatrixGroupDecidesWordCellularAutomata.word_automata_extinction_law",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "OneSmallMatrixGroupDecidesWordCellularAutomata.word_automata_extinction_law",
+        "details": [
+          "Real.log",
+          "Real.logb"
+        ],
+        "kind": "junk_value_api"
+      }
+    ],
+    "nonvacuity": {
+      "OneSmallMatrixGroupDecidesWordCellularAutomata.corollary_basic_rules": "∃ (p : ℕ) (_ : Fact (Nat.Prime p)) (k : ℕ) (_ : 1 ≤ k) (r : ℕ) (_ : 1 ≤ r), True",
+      "OneSmallMatrixGroupDecidesWordCellularAutomata.corollary_two_site_power_rules": "∃ (p : ℕ) (_ : Fact (Nat.Prime p)) (k : ℕ) (_ : 1 ≤ k) (a : ℤ) (b : ℤ) (_ : a ≠ 0) (_ : b ≠ 0), True",
+      "OneSmallMatrixGroupDecidesWordCellularAutomata.isUnitriangular_inv": "∃ (p : ℕ) (r : ℕ) (g : (Matrix (Fin (r + 1)) (Fin (r + 1)) (ZMod p))ˣ) (_ : OneSmallMatrixGroupDecidesWordCellularAutomata.IsUnitriangular p r g), True",
+      "OneSmallMatrixGroupDecidesWordCellularAutomata.isUnitriangular_mul": "∃ (p : ℕ) (r : ℕ) (g : (Matrix (Fin (r + 1)) (Fin (r + 1)) (ZMod p))ˣ) (g' : (Matrix (Fin (r + 1)) (Fin (r + 1)) (ZMod p))ˣ) (_ : OneSmallMatrixGroupDecidesWordCellularAutomata.IsUnitriangular p r g) (_ : OneSmallMatrixGroupDecidesWordCellularAutomata.IsUnitriangular p r g'), True",
+      "OneSmallMatrixGroupDecidesWordCellularAutomata.isUnitriangular_one": "∃ (p : ℕ) (r : ℕ), True",
+      "OneSmallMatrixGroupDecidesWordCellularAutomata.part1_extinction": "∃ (p : ℕ) (_ : Fact (Nat.Prime p)) (k : ℕ) (_ : 1 ≤ k) (W : OneSmallMatrixGroupDecidesWordCellularAutomata.Word), True",
+      "OneSmallMatrixGroupDecidesWordCellularAutomata.part2_finite_p_groups": "∃ (p : ℕ) (inst : Fact (Nat.Prime p)) (k : ℕ) (_ : 1 ≤ k) (W : OneSmallMatrixGroupDecidesWordCellularAutomata.Word) (_ : ↑p ∣ OneSmallMatrixGroupDecidesWordCellularAutomata.exponentSum W) (G : Type u) (inst_1 : Group G) (_ : Finite G) (_ : IsPGroup p G) (r : ℕ) (_ : 1 ≤ r) (_ : ∀ (g : G), (MonoidAlgebra.of (ZMod p) G) g - 1 ∈ OneSmallMatrixGroupDecidesWordCellularAutomata.augmentationIdeal p G ^ (r + 1) → g = 1) (t : ℕ) (_ : OneSmallMatrixGroupDecidesWordCellularAutomata.tau p (p ^ k) r ≤ t) (x : ZMod (p ^ k) → G), True",
+      "OneSmallMatrixGroupDecidesWordCellularAutomata.part2_universal_bound": "∃ (p : ℕ) (_ : Fact (Nat.Prime p)) (k : ℕ) (_ : 1 ≤ k) (W : OneSmallMatrixGroupDecidesWordCellularAutomata.Word) (_ : ↑p ∣ OneSmallMatrixGroupDecidesWordCellularAutomata.exponentSum W) (r : ℕ) (_ : 1 ≤ r), True",
+      "OneSmallMatrixGroupDecidesWordCellularAutomata.part3_one_group_decides": "∃ (p : ℕ) (_ : Fact (Nat.Prime p)) (k : ℕ) (_ : 1 ≤ k) (W : OneSmallMatrixGroupDecidesWordCellularAutomata.Word) (_ : ↑p ∣ OneSmallMatrixGroupDecidesWordCellularAutomata.exponentSum W) (_ : p = 3 ∧ p ^ k = 3 → 9 ∣ OneSmallMatrixGroupDecidesWordCellularAutomata.exponentSum W), True",
+      "OneSmallMatrixGroupDecidesWordCellularAutomata.part3_tau_values": "∃ (p : ℕ) (_ : Fact (Nat.Prime p)) (k : ℕ) (_ : 1 ≤ k), True",
+      "OneSmallMatrixGroupDecidesWordCellularAutomata.part4_rate_gap": "∃ (p : ℕ) (_ : Fact (Nat.Prime p)) (k : ℕ) (_ : 1 ≤ k) (W : OneSmallMatrixGroupDecidesWordCellularAutomata.Word) (_ : ↑p ∣ OneSmallMatrixGroupDecidesWordCellularAutomata.exponentSum W) (_ : p = 3 ∧ p ^ k = 3 → 9 ∣ OneSmallMatrixGroupDecidesWordCellularAutomata.exponentSum W), True",
+      "OneSmallMatrixGroupDecidesWordCellularAutomata.part5_four_divides": "∃ (k : ℕ) (_ : 1 ≤ k) (W : OneSmallMatrixGroupDecidesWordCellularAutomata.Word) (_ : 4 ∣ OneSmallMatrixGroupDecidesWordCellularAutomata.exponentSum W) (r : ℕ) (_ : 1 ≤ r), True",
+      "OneSmallMatrixGroupDecidesWordCellularAutomata.part6_example_three": "True",
+      "OneSmallMatrixGroupDecidesWordCellularAutomata.part6_example_two": "True",
+      "OneSmallMatrixGroupDecidesWordCellularAutomata.recurrence_well_defined": "∃ (p : ℕ) (_ : Fact (Nat.Prime p)) (k : ℕ) (_ : 1 ≤ k), True",
+      "OneSmallMatrixGroupDecidesWordCellularAutomata.sub_add_index_lt": "∃ (m : ℕ) (u : ℕ) (i : ℕ) (_ : ¬u < m) (_ : 1 ≤ i ∧ i ≤ (m - 1) / 2), True",
+      "OneSmallMatrixGroupDecidesWordCellularAutomata.sub_index_lt": "∃ (m : ℕ) (u : ℕ) (i : ℕ) (_ : ¬u < m) (_ : 1 ≤ i ∧ i ≤ (m - 1) / 2), True",
+      "OneSmallMatrixGroupDecidesWordCellularAutomata.word_automata_extinction_law": "∃ (p : ℕ) (_ : Fact (Nat.Prime p)) (k : ℕ) (_ : 1 ≤ k) (W : OneSmallMatrixGroupDecidesWordCellularAutomata.Word), True"
+    },
+    "spec_module": "Challenge",
+    "statement_sha256": {
+      "OneSmallMatrixGroupDecidesWordCellularAutomata.corollary_basic_rules": "57e5d6b87ea4f58bad7c6af3ba51840319841194d041444aba0bf1c3bd61d9e8",
+      "OneSmallMatrixGroupDecidesWordCellularAutomata.corollary_two_site_power_rules": "000fbc6ba0721cbe17bb8e823eeed767be23e3ee1f432154f28f92143c8c013d",
+      "OneSmallMatrixGroupDecidesWordCellularAutomata.isUnitriangular_inv": "fc08ae2c313c0ad98a222409bfc7dc72a8241027c8389b69f565c6445a5fd7b5",
+      "OneSmallMatrixGroupDecidesWordCellularAutomata.isUnitriangular_mul": "28491fd6f258cb43b8677609f2dd3aec77fc722eac59e068e90324e1a8e1e065",
+      "OneSmallMatrixGroupDecidesWordCellularAutomata.isUnitriangular_one": "cbdcf65d66d5a69fe0bd72f583d04a3727153b3f1e1167cf367ad765b4b55d9b",
+      "OneSmallMatrixGroupDecidesWordCellularAutomata.part1_extinction": "9b5bd5390fde3b28d0381614c2939f0bdfcd54381f83ca729087b06d99bc4d1b",
+      "OneSmallMatrixGroupDecidesWordCellularAutomata.part2_finite_p_groups": "2e3e3b6edf36e3628eba741a4f51bb777ede4ab80da35f1bf4df7b99d712be88",
+      "OneSmallMatrixGroupDecidesWordCellularAutomata.part2_universal_bound": "107037096928ce08af3522719a2c7aaf6f44443737c59eb6eed9fd0cd01ffd63",
+      "OneSmallMatrixGroupDecidesWordCellularAutomata.part3_one_group_decides": "fde74741babcf21c8e22e6f735fd935bd46051ccb9e2d007a7c92502016e65a3",
+      "OneSmallMatrixGroupDecidesWordCellularAutomata.part3_tau_values": "2703bb3eb075f42feb1c2b72b6dd3a755aa9d7a1ff9e2fe48bf394c5ac01dda8",
+      "OneSmallMatrixGroupDecidesWordCellularAutomata.part4_rate_gap": "bcaec2a556a4597ad41d757f97916e2686b9c24b74b5164a8dad617fc4d689b4",
+      "OneSmallMatrixGroupDecidesWordCellularAutomata.part5_four_divides": "c2b5c05a0782a27822b815f407f29bd71c6d34ba7cc352dedcf2445ec03f7591",
+      "OneSmallMatrixGroupDecidesWordCellularAutomata.part6_example_three": "40534607710a51b8c577bf7f468216f005bd1245e167b8399d30369158da1e41",
+      "OneSmallMatrixGroupDecidesWordCellularAutomata.part6_example_two": "2479a4eadd37bac9d19923fbbc4eaf32d541c1f8b45e5187de407dff8020f187",
+      "OneSmallMatrixGroupDecidesWordCellularAutomata.recurrence_well_defined": "5b01b3050a085b8d1ae90aa0d901a62d1d22fb633262390d432d3b2fb05a9a7a",
+      "OneSmallMatrixGroupDecidesWordCellularAutomata.sub_add_index_lt": "9d489f61ecdf155ee721a6ac3b67706988556b56ca127448bb9b0a2d28db1dfb",
+      "OneSmallMatrixGroupDecidesWordCellularAutomata.sub_index_lt": "f6886385816089271ad7bc7a567024d2e0404013b42ed3fd330a2086c56abf2b",
+      "OneSmallMatrixGroupDecidesWordCellularAutomata.word_automata_extinction_law": "21173499a193487187efae5c7a1287d1ee74847d6c769efb06bfd6bb86dcdd98"
+    },
+    "status": "PASS"
+  },
+  "spec_file": "Challenge.lean",
+  "status": "PASS",
+  "target": "OneSmallMatrixGroupDecidesWordCellularAutomata"
+}

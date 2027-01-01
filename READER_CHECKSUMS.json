@@ -1,0 +1,611 @@
+{
+  "schema": "reader-checksums-v1",
+  "note": "Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`. `dossier_sha256`, when present, is the digest that an earlier audit recorded for a Lean file whose comments changed afterwards with its code unchanged; `dossier_code_sha256` and `dossier_doc_slots` record its Lean code as `per_file_code_signatures` in `receipt.json` does. The two digests of such a file belong to two stages. Audited: `dossier_sha256` is the digest at an earlier audit, before the comments were edited. Shipped: `reader_sha256` is the digest in the commit that holds this list, and `per_file_sha256` in `receipt.json`, which was issued again after those edits, gives the same one for each file it lists. The signature of the Lean code, `dossier_code_sha256`, is the same at both stages. `per_file_sha256` in `receipt.json` lists only Lean files; for the other files named here, this list is the source.",
+  "files": [
+    {
+      "path": "CITATION.cff",
+      "source_sha256": "a002470ee5ca85dd185f5f8c023883c9f770ae30fdf04bc1959df02e9ed39c2d",
+      "source_lines": 10,
+      "reader_sha256": "08308547853a6e405d8751acd22878dc4d49ad26ae8f9e5e851d221abda9609a",
+      "reader_lines": 11,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "OneSmallMatrixGroupDecidesWordCellularAutomata/Defs.lean",
+      "source_sha256": "4c81bf8c77f7e43a0c60e0fb2c6af52e307002485004e5e34dda2da177bcfefe",
+      "source_lines": 210,
+      "reader_sha256": "4c81bf8c77f7e43a0c60e0fb2c6af52e307002485004e5e34dda2da177bcfefe",
+      "reader_lines": 210,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "6f5500769cfc55070361e077025950334333de2d29fb59ccefd8f76746627dab",
+      "dossier_code_sha256": "54a320c35b49ed611b1c5e5dfe89d5d86ec38528e0519d3eb67dc1eb1fd1aa0a",
+      "dossier_doc_slots": [
+        [
+          13,
+          false,
+          "mod_doc"
+        ],
+        [
+          16,
+          false,
+          "mod_doc"
+        ],
+        [
+          16,
+          false,
+          "decl_doc"
+        ],
+        [
+          17,
+          false,
+          "decl_doc"
+        ],
+        [
+          19,
+          false,
+          "decl_doc"
+        ],
+        [
+          21,
+          false,
+          "mod_doc"
+        ],
+        [
+          21,
+          false,
+          "decl_doc"
+        ],
+        [
+          23,
+          false,
+          "decl_doc"
+        ],
+        [
+          29,
+          false,
+          "decl_doc"
+        ],
+        [
+          48,
+          false,
+          "decl_doc"
+        ],
+        [
+          68,
+          false,
+          "decl_doc"
+        ],
+        [
+          73,
+          false,
+          "decl_doc"
+        ],
+        [
+          75,
+          false,
+          "mod_doc"
+        ],
+        [
+          75,
+          false,
+          "decl_doc"
+        ],
+        [
+          77,
+          false,
+          "decl_doc"
+        ],
+        [
+          79,
+          false,
+          "decl_doc"
+        ],
+        [
+          84,
+          false,
+          "decl_doc"
+        ],
+        [
+          87,
+          false,
+          "mod_doc"
+        ],
+        [
+          87,
+          false,
+          "decl_doc"
+        ],
+        [
+          90,
+          false,
+          "decl_doc"
+        ],
+        [
+          98,
+          false,
+          "decl_doc"
+        ],
+        [
+          106,
+          false,
+          "decl_doc"
+        ],
+        [
+          108,
+          false,
+          "decl_doc"
+        ],
+        [
+          110,
+          false,
+          "decl_doc"
+        ],
+        [
+          112,
+          false,
+          "decl_doc"
+        ],
+        [
+          114,
+          false,
+          "mod_doc"
+        ],
+        [
+          114,
+          false,
+          "decl_doc"
+        ],
+        [
+          117,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "OneSmallMatrixGroupDecidesWordCellularAutomata/Elimination.lean",
+      "source_sha256": "ab1faa8b935831826ff21dd6ffb9371e13c8a6fb8e51ad4f7f211a9c9f598f38",
+      "source_lines": 433,
+      "reader_sha256": "ab1faa8b935831826ff21dd6ffb9371e13c8a6fb8e51ad4f7f211a9c9f598f38",
+      "reader_lines": 433,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "430b8db96766ccc903519356d2fb19668c0d995fc67b55cb78c0892b7f7bdc18",
+      "dossier_code_sha256": "04368888fb604d881e94dee6ef0271f414599d9fb4ebd48dd307fde03d9c6997",
+      "dossier_doc_slots": [
+        [
+          11,
+          false,
+          "mod_doc"
+        ],
+        [
+          14,
+          false,
+          "mod_doc"
+        ],
+        [
+          14,
+          false,
+          "decl_doc"
+        ],
+        [
+          29,
+          false,
+          "decl_doc"
+        ],
+        [
+          59,
+          false,
+          "decl_doc"
+        ],
+        [
+          76,
+          false,
+          "mod_doc"
+        ],
+        [
+          76,
+          false,
+          "decl_doc"
+        ],
+        [
+          92,
+          false,
+          "decl_doc"
+        ],
+        [
+          140,
+          false,
+          "decl_doc"
+        ],
+        [
+          163,
+          false,
+          "decl_doc"
+        ],
+        [
+          213,
+          false,
+          "mod_doc"
+        ],
+        [
+          213,
+          false,
+          "decl_doc"
+        ],
+        [
+          216,
+          false,
+          "decl_doc"
+        ],
+        [
+          264,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "OneSmallMatrixGroupDecidesWordCellularAutomata/Expand.lean",
+      "source_sha256": "1aae833f52658bfc0d746a9dbc7b65ac0dd06db646efb8204696ac0b431e7cb0",
+      "source_lines": 452,
+      "reader_sha256": "1aae833f52658bfc0d746a9dbc7b65ac0dd06db646efb8204696ac0b431e7cb0",
+      "reader_lines": 452,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "09bdec649f80fc8fd4a09d7abdb619accdb69aab7e37c4a7f3a7a4f43ec5e111",
+      "dossier_code_sha256": "bc2fbeb12ba0b15c5cacb5d5e9d91b73f86a11aeb3fbe23400fe9776601d2802",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          34,
+          false,
+          "mod_doc"
+        ],
+        [
+          36,
+          false,
+          "decl_doc"
+        ],
+        [
+          40,
+          false,
+          "decl_doc"
+        ],
+        [
+          55,
+          false,
+          "decl_doc"
+        ],
+        [
+          88,
+          false,
+          "decl_doc"
+        ],
+        [
+          120,
+          false,
+          "decl_doc"
+        ],
+        [
+          199,
+          false,
+          "decl_doc"
+        ],
+        [
+          237,
+          false,
+          "decl_doc"
+        ],
+        [
+          256,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "OneSmallMatrixGroupDecidesWordCellularAutomata/Nonvanishing.lean",
+      "source_sha256": "1a128046d3bdbafd4b557c9414a865a107e3cec92db2dc5195884cf74daa8deb",
+      "source_lines": 305,
+      "reader_sha256": "1a128046d3bdbafd4b557c9414a865a107e3cec92db2dc5195884cf74daa8deb",
+      "reader_lines": 305,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "c99858753a39b80f0394a3b2a5979b3d1836f960a48b3f03da463c79c6d67124",
+      "dossier_code_sha256": "41a5d9b8881d63430832ca6d367e90909a6d2a20fffc1345e74619da632c88fd",
+      "dossier_doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          7,
+          false,
+          "decl_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          38,
+          false,
+          "decl_doc"
+        ],
+        [
+          68,
+          false,
+          "decl_doc"
+        ],
+        [
+          84,
+          false,
+          "decl_doc"
+        ],
+        [
+          100,
+          false,
+          "mod_doc"
+        ],
+        [
+          101,
+          false,
+          "decl_doc"
+        ],
+        [
+          116,
+          false,
+          "decl_doc"
+        ],
+        [
+          119,
+          false,
+          "decl_doc"
+        ],
+        [
+          130,
+          false,
+          "decl_doc"
+        ],
+        [
+          243,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "OneSmallMatrixGroupDecidesWordCellularAutomata/Paths.lean",
+      "source_sha256": "5f828dfd523da99f43dc7cbaf10a8f96f6ceb5c1fae4207f04870c406a780587",
+      "source_lines": 544,
+      "reader_sha256": "5f828dfd523da99f43dc7cbaf10a8f96f6ceb5c1fae4207f04870c406a780587",
+      "reader_lines": 544,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "d6dbf68f3888496477b26d396c0d2ca19a67ce89105515e6e76ed579da11c402",
+      "dossier_code_sha256": "2cfbaa89e9b80245e2244d57beea0a8ede99556fc5d2668c7c823c6015800cb7",
+      "dossier_doc_slots": [
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          11,
+          false,
+          "mod_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          41,
+          false,
+          "mod_doc"
+        ],
+        [
+          41,
+          false,
+          "decl_doc"
+        ],
+        [
+          104,
+          false,
+          "decl_doc"
+        ],
+        [
+          117,
+          false,
+          "decl_doc"
+        ],
+        [
+          137,
+          false,
+          "mod_doc"
+        ],
+        [
+          137,
+          false,
+          "decl_doc"
+        ],
+        [
+          145,
+          false,
+          "decl_doc"
+        ],
+        [
+          184,
+          false,
+          "decl_doc"
+        ],
+        [
+          254,
+          false,
+          "decl_doc"
+        ],
+        [
+          271,
+          false,
+          "decl_doc"
+        ],
+        [
+          280,
+          false,
+          "mod_doc"
+        ],
+        [
+          280,
+          false,
+          "decl_doc"
+        ],
+        [
+          343,
+          false,
+          "decl_doc"
+        ],
+        [
+          429,
+          false,
+          "mod_doc"
+        ]
+      ]
+    },
+    {
+      "path": "OneSmallMatrixGroupDecidesWordCellularAutomata/Powers.lean",
+      "source_sha256": "5f4431e6a54c8f220fe8ecb8299dfb4565f34829ae114eb910a59316126293b9",
+      "source_lines": 392,
+      "reader_sha256": "5f4431e6a54c8f220fe8ecb8299dfb4565f34829ae114eb910a59316126293b9",
+      "reader_lines": 392,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "c808a7b4b31e07856fb0812b96483e1b34d67be8fa07e12b333c12dfd09db6d8",
+      "dossier_code_sha256": "3f69e0fb2f28c68b5d18abcf69af85181e800ed136c80f90f34a3b5ff1111e85",
+      "dossier_doc_slots": [
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          10,
+          false,
+          "mod_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          25,
+          false,
+          "decl_doc"
+        ],
+        [
+          34,
+          false,
+          "mod_doc"
+        ],
+        [
+          35,
+          false,
+          "decl_doc"
+        ],
+        [
+          82,
+          false,
+          "decl_doc"
+        ],
+        [
+          91,
+          false,
+          "decl_doc"
+        ],
+        [
+          142,
+          false,
+          "mod_doc"
+        ],
+        [
+          160,
+          false,
+          "decl_doc"
+        ],
+        [
+          178,
+          false,
+          "decl_doc"
+        ],
+        [
+          206,
+          false,
+          "decl_doc"
+        ],
+        [
+          284,
+          false,
+          "mod_doc"
+        ],
+        [
+          290,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "OneSmallMatrixGroupDecidesWordCellularAutomata/fidelity-packet-record.json",
+      "source_sha256": "f30286122a912bcbffd38ac22b2e7b24ac772baacf4a5c842e9d295cdeae37a6",
+      "source_lines": 253,
+      "reader_sha256": "06dd67b50f1e9be5f9a0faf27df7b53bb1d96cc415545897bbc3607928855a20",
+      "reader_lines": 248,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "OneSmallMatrixGroupDecidesWordCellularAutomata/fidelity.json",
+      "source_sha256": "2e7c38cf5d3ac89d65f57f53885c9fdd9cd55637492bf26b79b6297786d5b80a",
+      "source_lines": 580,
+      "reader_sha256": "9ad0abf1a94d2a86ad2e67c28738449bf978b0691aec2dcf9cbbba63acbaba33",
+      "reader_lines": 557,
+      "summary": "standalone reader metadata export; reader prose normalized"
+    },
+    {
+      "path": "OneSmallMatrixGroupDecidesWordCellularAutomata/receipt.json",
+      "source_sha256": "ff72f7b6e75c1777930a8e181079a1d3679409e26db70a2d39e6efa906b7f0cd",
+      "source_lines": 4633,
+      "reader_sha256": "f612abc1fcdf6ef4213eb1528856b020f2b849e9b687d7b7f09bbcc4887c720e",
+      "reader_lines": 4252,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "README.md",
+      "source_sha256": "747b76e384e792e49b116810bb5a117f262c6a3e0b50e4bfbdde21baf4b4a496",
+      "source_lines": 103,
+      "reader_sha256": "56d8f2a9d4452136ba518aba57039024890e9439674451f702ea89468b0a77af",
+      "reader_lines": 105,
+      "summary": "reader checksum note added"
+    },
+    {
+      "path": "formalization.yaml",
+      "source_sha256": "3947c784719bff3c431ac5315d41eb7ba63219f91d1e3592b47a36af6e27adba",
+      "source_lines": 248,
+      "reader_sha256": "e2d5b83b7d924f5d0c45a5fead692177bd5f1944c812836963c730b16a5631e2",
+      "reader_lines": 249,
+      "summary": "standalone reader metadata export; claim counts taken from the audit receipt"
+    }
+  ]
+}

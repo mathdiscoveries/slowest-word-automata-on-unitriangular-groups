@@ -1,0 +1,473 @@
+{
+  "definitions": [
+    {
+      "kind": "def",
+      "name": "OneSmallMatrixGroupDecidesWordCellularAutomata.ErasesAt",
+      "type": "ℕ → OneSmallMatrixGroupDecidesWordCellularAutomata.Word → (G : Type u) → [Group G] → ℕ → Prop",
+      "value": "fun (n : ℕ) (W : OneSmallMatrixGroupDecidesWordCellularAutomata.Word) (G : Type u) [Group G] (t : ℕ) =>\n  ∀ (x : ZMod n → G), (OneSmallMatrixGroupDecidesWordCellularAutomata.wordMap n W)^[t] x = 1"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "kind": "def",
+      "name": "OneSmallMatrixGroupDecidesWordCellularAutomata.IsFull",
+      "type": "ℕ → OneSmallMatrixGroupDecidesWordCellularAutomata.Word → Prop",
+      "value": "fun (p : ℕ) (W : OneSmallMatrixGroupDecidesWordCellularAutomata.Word) =>\n  Odd p ∧\n      ↑p ∣ OneSmallMatrixGroupDecidesWordCellularAutomata.exponentSum W ∧\n        ¬↑p ∣\n            OneSmallMatrixGroupDecidesWordCellularAutomata.indexSum W *\n              OneSmallMatrixGroupDecidesWordCellularAutomata.pairSum W ∨\n    p = 2 ∧\n      OneSmallMatrixGroupDecidesWordCellularAutomata.exponentSum W % 4 = 2 ∧\n        Odd (OneSmallMatrixGroupDecidesWordCellularAutomata.indexSum W)",
+      "value_typed": "fun (p : ℕ) (W : OneSmallMatrixGroupDecidesWordCellularAutomata.Word) =>\n  Odd p ∧\n      (↑p : ℤ) ∣ OneSmallMatrixGroupDecidesWordCellularAutomata.exponentSum W ∧\n        ¬(↑p : ℤ) ∣\n            OneSmallMatrixGroupDecidesWordCellularAutomata.indexSum W *\n              OneSmallMatrixGroupDecidesWordCellularAutomata.pairSum W ∨\n    p = 2 ∧\n      OneSmallMatrixGroupDecidesWordCellularAutomata.exponentSum W % 4 = 2 ∧\n        Odd (OneSmallMatrixGroupDecidesWordCellularAutomata.indexSum W)"
+    },
+    {
+      "kind": "def",
+      "name": "OneSmallMatrixGroupDecidesWordCellularAutomata.IsUnitriangular",
+      "type": "(p r : ℕ) → (Matrix (Fin (r + 1)) (Fin (r + 1)) (ZMod p))ˣ → Prop",
+      "value": "fun (p r : ℕ) (g : (Matrix (Fin (r + 1)) (Fin (r + 1)) (ZMod p))ˣ) =>\n  (∀ (i j : Fin (r + 1)), j < i → ↑g i j = 0) ∧ ∀ (i : Fin (r + 1)), ↑g i i = 1",
+      "value_typed": "fun (p r : ℕ) (g : (Matrix (Fin (r + 1)) (Fin (r + 1)) (ZMod p))ˣ) =>\n  (∀ (i j : Fin (r + 1)), j < i → (↑g : Matrix (Fin (r + 1)) (Fin (r + 1)) (ZMod p)) i j = 0) ∧\n    ∀ (i : Fin (r + 1)), (↑g : Matrix (Fin (r + 1)) (Fin (r + 1)) (ZMod p)) i i = 1"
+    },
+    {
+      "kind": "def",
+      "name": "OneSmallMatrixGroupDecidesWordCellularAutomata.Word",
+      "type": "Type",
+      "value": "List (ℕ × ℤˣ)"
+    },
+    {
+      "kind": "def",
+      "name": "OneSmallMatrixGroupDecidesWordCellularAutomata.augmentationIdeal",
+      "type": "(p : ℕ) → (G : Type u) → [Group G] → Submodule (ZMod p) (MonoidAlgebra (ZMod p) G)",
+      "value": "fun (p : ℕ) (G : Type u) [Group G] => ((MonoidAlgebra.lift (ZMod p) (ZMod p) G) 1).toLinearMap.ker",
+      "value_typed": "fun (p : ℕ) (G : Type u) [Group G] =>\n  ((MonoidAlgebra.lift (ZMod p) (ZMod p) G : (G →* ZMod p) → MonoidAlgebra (ZMod p) G →ₐ[ZMod p] ZMod p)\n        1).toLinearMap.ker"
+    },
+    {
+      "kind": "def",
+      "name": "OneSmallMatrixGroupDecidesWordCellularAutomata.exponentSum",
+      "type": "OneSmallMatrixGroupDecidesWordCellularAutomata.Word → ℤ",
+      "value": "fun (W : OneSmallMatrixGroupDecidesWordCellularAutomata.Word) => (List.map (fun (l : ℕ × ℤˣ) => ↑l.2) W).sum",
+      "value_typed": "fun (W : OneSmallMatrixGroupDecidesWordCellularAutomata.Word) => (List.map (fun (l : ℕ × ℤˣ) => (↑l.2 : ℤ)) W).sum"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℕ∞"
+      ],
+      "kind": "def",
+      "name": "OneSmallMatrixGroupDecidesWordCellularAutomata.extinctionTime",
+      "type": "ℕ → ℕ → OneSmallMatrixGroupDecidesWordCellularAutomata.Word → ℕ → ℕ∞",
+      "value": "fun (p n : ℕ) (W : OneSmallMatrixGroupDecidesWordCellularAutomata.Word) (r : ℕ) =>\n  ⨅ (t : ℕ),\n    ⨅ (_ :\n      OneSmallMatrixGroupDecidesWordCellularAutomata.ErasesAt n W\n        (↥(OneSmallMatrixGroupDecidesWordCellularAutomata.unitriangularGroup p r)) t),\n      ↑t",
+      "value_typed": "fun (p n : ℕ) (W : OneSmallMatrixGroupDecidesWordCellularAutomata.Word) (r : ℕ) =>\n  ⨅ (t : ℕ),\n    ⨅ (_ :\n      OneSmallMatrixGroupDecidesWordCellularAutomata.ErasesAt n W\n        (↥(OneSmallMatrixGroupDecidesWordCellularAutomata.unitriangularGroup p r)) t),\n      (↑t : ℕ∞)"
+    },
+    {
+      "kind": "def",
+      "name": "OneSmallMatrixGroupDecidesWordCellularAutomata.growthRoot",
+      "type": "ℕ → ℝ",
+      "value": "fun (m : ℕ) => sInf {x : ℝ | 1 < x ∧ x ^ ((m + 1) / 2) = x + 1}"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "kind": "def",
+      "name": "OneSmallMatrixGroupDecidesWordCellularAutomata.indexSum",
+      "type": "OneSmallMatrixGroupDecidesWordCellularAutomata.Word → ℤ",
+      "value": "fun (W : OneSmallMatrixGroupDecidesWordCellularAutomata.Word) => (List.map (fun (l : ℕ × ℤˣ) => ↑l.2 * ↑l.1) W).sum",
+      "value_typed": "fun (W : OneSmallMatrixGroupDecidesWordCellularAutomata.Word) =>\n  (List.map (fun (l : ℕ × ℤˣ) => (↑l.2 : ℤ) * (↑l.1 : ℤ)) W).sum"
+    },
+    {
+      "equations": [
+        {
+          "name": "OneSmallMatrixGroupDecidesWordCellularAutomata.minPlus.eq_1",
+          "statement": "∀ (m u : ℕ), OneSmallMatrixGroupDecidesWordCellularAutomata.minPlus m u = if hu : u < m then 1 else sInf {v : ℕ | ∃ (i : ℕ) (_ : 1 ≤ i ∧ i ≤ (m - 1) / 2), v = OneSmallMatrixGroupDecidesWordCellularAutomata.minPlus m (u - i) + OneSmallMatrixGroupDecidesWordCellularAutomata.minPlus m (u - m + i)}"
+        }
+      ],
+      "kind": "def",
+      "name": "OneSmallMatrixGroupDecidesWordCellularAutomata.minPlus",
+      "type": "ℕ → ℕ → ℕ",
+      "value": "fun (m : ℕ) =>\n  WellFounded.Nat.fix (fun (x : ℕ) => x)\n    fun (u : ℕ) (a : (y : ℕ) → InvImage (fun (x1 x2 : ℕ) => x1 < x2) (fun (x : ℕ) => x) y u → ℕ) =>\n    if hu : u < m then 1 else sInf {v : ℕ | ∃ (i : ℕ) (hi : 1 ≤ i ∧ i ≤ (m - 1) / 2), v = a (u - i) ⋯ + a (u - m + i) ⋯}"
+    },
+    {
+      "kind": "def",
+      "name": "OneSmallMatrixGroupDecidesWordCellularAutomata.oddSpan",
+      "type": "ℕ → ℕ → ℕ",
+      "value": "fun (p n : ℕ) => n + OneSmallMatrixGroupDecidesWordCellularAutomata.shift p"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "kind": "def",
+      "name": "OneSmallMatrixGroupDecidesWordCellularAutomata.pairSum",
+      "type": "OneSmallMatrixGroupDecidesWordCellularAutomata.Word → ℤ",
+      "value": "fun (W : OneSmallMatrixGroupDecidesWordCellularAutomata.Word) =>\n  ∑ h : Fin (List.length W),\n    ∑ h' : Fin (List.length W),\n      if h < h' then ↑(List.get W h).2 * ↑(List.get W h').2 * (↑(List.get W h').1 - ↑(List.get W h).1) else 0",
+      "value_typed": "fun (W : OneSmallMatrixGroupDecidesWordCellularAutomata.Word) =>\n  ∑ h : Fin (List.length W),\n    ∑ h' : Fin (List.length W),\n      if h < h' then\n        (↑(List.get W h).2 : ℤ) * (↑(List.get W h').2 : ℤ) * ((↑(List.get W h').1 : ℤ) - (↑(List.get W h).1 : ℤ))\n      else 0"
+    },
+    {
+      "kind": "def",
+      "name": "OneSmallMatrixGroupDecidesWordCellularAutomata.powerWord",
+      "type": "ℤ → ℤ → OneSmallMatrixGroupDecidesWordCellularAutomata.Word",
+      "value": "fun (a b : ℤ) =>\n  List.replicate a.natAbs (0, if 0 < a then 1 else -1) ++ List.replicate b.natAbs (1, if 0 < b then 1 else -1)"
+    },
+    {
+      "kind": "def",
+      "name": "OneSmallMatrixGroupDecidesWordCellularAutomata.shift",
+      "type": "ℕ → ℕ",
+      "value": "fun (p : ℕ) => if p = 2 then 1 else 0"
+    },
+    {
+      "kind": "def",
+      "name": "OneSmallMatrixGroupDecidesWordCellularAutomata.tau",
+      "type": "ℕ → ℕ → ℕ → ℕ",
+      "value": "fun (p n r : ℕ) =>\n  sInf\n    {t : ℕ |\n      r <\n        OneSmallMatrixGroupDecidesWordCellularAutomata.minPlus\n          (OneSmallMatrixGroupDecidesWordCellularAutomata.oddSpan p n)\n          (t + OneSmallMatrixGroupDecidesWordCellularAutomata.shift p)}"
+    },
+    {
+      "kind": "def",
+      "name": "OneSmallMatrixGroupDecidesWordCellularAutomata.unitriangularGroup",
+      "type": "(p r : ℕ) → Subgroup (Matrix (Fin (r + 1)) (Fin (r + 1)) (ZMod p))ˣ",
+      "value": "fun (p r : ℕ) =>\n  {\n    carrier :=\n      {g : (Matrix (Fin (r + 1)) (Fin (r + 1)) (ZMod p))ˣ |\n        OneSmallMatrixGroupDecidesWordCellularAutomata.IsUnitriangular p r g},\n    mul_mem' := ⋯, one_mem' := ⋯, inv_mem' := ⋯ }"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ZMod n"
+      ],
+      "kind": "def",
+      "name": "OneSmallMatrixGroupDecidesWordCellularAutomata.wordMap",
+      "type": "(n : ℕ) → OneSmallMatrixGroupDecidesWordCellularAutomata.Word → {G : Type u} → [Group G] → (ZMod n → G) → ZMod n → G",
+      "value": "fun (n : ℕ) (W : OneSmallMatrixGroupDecidesWordCellularAutomata.Word) {G : Type u} [Group G] (x : ZMod n → G)\n    (i : ZMod n) =>\n  (List.map (fun (l : ℕ × ℤˣ) => x (i + ↑l.1) ^ ↑l.2) W).prod",
+      "value_typed": "fun (n : ℕ) (W : OneSmallMatrixGroupDecidesWordCellularAutomata.Word) {G : Type u} [Group G] (x : ZMod n → G)\n    (i : ZMod n) =>\n  (List.map (fun (l : ℕ × ℤˣ) => x (i + (↑l.1 : ZMod n)) ^ (↑l.2 : ℤ)) W).prod"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "OneSmallMatrixGroupDecidesWordCellularAutomata.IsFull",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Int"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "OneSmallMatrixGroupDecidesWordCellularAutomata.corollary_two_site_power_rules",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Int"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "OneSmallMatrixGroupDecidesWordCellularAutomata.extinctionTime",
+      "details": [
+        "iInf"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "OneSmallMatrixGroupDecidesWordCellularAutomata.growthRoot",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OneSmallMatrixGroupDecidesWordCellularAutomata.growthRoot",
+      "details": [
+        "InfSet.sInf"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "OneSmallMatrixGroupDecidesWordCellularAutomata.isUnitriangular_inv",
+      "details": [
+        "Inv.inv",
+        "Inv.inv at Units"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OneSmallMatrixGroupDecidesWordCellularAutomata.minPlus",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OneSmallMatrixGroupDecidesWordCellularAutomata.minPlus",
+      "details": [
+        "InfSet.sInf"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "OneSmallMatrixGroupDecidesWordCellularAutomata.minPlus",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "OneSmallMatrixGroupDecidesWordCellularAutomata.minPlus.eq_def",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OneSmallMatrixGroupDecidesWordCellularAutomata.minPlus.eq_def",
+      "details": [
+        "InfSet.sInf"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "OneSmallMatrixGroupDecidesWordCellularAutomata.minPlus.eq_def",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "OneSmallMatrixGroupDecidesWordCellularAutomata.part4_rate_gap",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OneSmallMatrixGroupDecidesWordCellularAutomata.part4_rate_gap",
+      "details": [
+        "Real.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "OneSmallMatrixGroupDecidesWordCellularAutomata.part5_four_divides",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OneSmallMatrixGroupDecidesWordCellularAutomata.part5_four_divides",
+      "details": [
+        "Real.logb"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "OneSmallMatrixGroupDecidesWordCellularAutomata.recurrence_well_defined",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OneSmallMatrixGroupDecidesWordCellularAutomata.recurrence_well_defined",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "OneSmallMatrixGroupDecidesWordCellularAutomata.sub_add_index_lt",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OneSmallMatrixGroupDecidesWordCellularAutomata.sub_add_index_lt",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "OneSmallMatrixGroupDecidesWordCellularAutomata.sub_index_lt",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OneSmallMatrixGroupDecidesWordCellularAutomata.sub_index_lt",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "OneSmallMatrixGroupDecidesWordCellularAutomata.tau",
+      "details": [
+        "InfSet.sInf"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "OneSmallMatrixGroupDecidesWordCellularAutomata.word_automata_extinction_law",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OneSmallMatrixGroupDecidesWordCellularAutomata.word_automata_extinction_law",
+      "details": [
+        "Real.log",
+        "Real.logb"
+      ],
+      "kind": "junk_value_api"
+    }
+  ],
+  "kind": "fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℕ∞"
+      ],
+      "name": "OneSmallMatrixGroupDecidesWordCellularAutomata.corollary_basic_rules",
+      "statement": "∀ (p : ℕ) [Fact (Nat.Prime p)] (k : ℕ), 1 ≤ k → ∀ (r : ℕ), 1 ≤ r → (p = 2 → OneSmallMatrixGroupDecidesWordCellularAutomata.extinctionTime p (p ^ k) [(0, 1), (1, 1)] r = ↑(OneSmallMatrixGroupDecidesWordCellularAutomata.tau p (p ^ k) r)) ∧ (Odd p → OneSmallMatrixGroupDecidesWordCellularAutomata.extinctionTime p (p ^ k) [(0, -1), (1, 1)] r = ↑(OneSmallMatrixGroupDecidesWordCellularAutomata.tau p (p ^ k) r))",
+      "statement_sha256": "57e5d6b87ea4f58bad7c6af3ba51840319841194d041444aba0bf1c3bd61d9e8",
+      "statement_typed": "∀ (p : ℕ) [Fact (Nat.Prime p)] (k : ℕ), 1 ≤ k → ∀ (r : ℕ), 1 ≤ r → (p = 2 → OneSmallMatrixGroupDecidesWordCellularAutomata.extinctionTime p (p ^ k) [(0, 1), (1, 1)] r = (↑(OneSmallMatrixGroupDecidesWordCellularAutomata.tau p (p ^ k) r) : ℕ∞)) ∧ (Odd p → OneSmallMatrixGroupDecidesWordCellularAutomata.extinctionTime p (p ^ k) [(0, -1), (1, 1)] r = (↑(OneSmallMatrixGroupDecidesWordCellularAutomata.tau p (p ^ k) r) : ℕ∞))"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℕ∞",
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "name": "OneSmallMatrixGroupDecidesWordCellularAutomata.corollary_two_site_power_rules",
+      "statement": "∀ (p : ℕ) [Fact (Nat.Prime p)] (k : ℕ), 1 ≤ k → ∀ (a b : ℤ), a ≠ 0 → b ≠ 0 → (∀ (G : Type u) [inst : Group G] (x : ZMod (p ^ k) → G) (i : ZMod (p ^ k)), OneSmallMatrixGroupDecidesWordCellularAutomata.wordMap (p ^ k) (OneSmallMatrixGroupDecidesWordCellularAutomata.powerWord a b) x i = x i ^ a * x (i + 1) ^ b) ∧ (Odd p → ↑p ∣ a + b → (p ^ k = 3 → 9 ∣ a + b) → ((∀ r ≥ 1, OneSmallMatrixGroupDecidesWordCellularAutomata.extinctionTime p (p ^ k) (OneSmallMatrixGroupDecidesWordCellularAutomata.powerWord a b) r = ↑(OneSmallMatrixGroupDecidesWordCellularAutomata.tau p (p ^ k) r)) ↔ ¬↑p ∣ a)) ∧ (p = 2 → Even (a + b) → ((∀ r ≥ 1, OneSmallMatrixGroupDecidesWordCellularAutomata.extinctionTime p (p ^ k) (OneSmallMatrixGroupDecidesWordCellularAutomata.powerWord a b) r = ↑(OneSmallMatrixGroupDecidesWordCellularAutomata.tau p (p ^ k) r)) ↔ Odd a ∧ Odd b ∧ (a + b) % 4 = 2))",
+      "statement_sha256": "000fbc6ba0721cbe17bb8e823eeed767be23e3ee1f432154f28f92143c8c013d",
+      "statement_typed": "∀ (p : ℕ) [Fact (Nat.Prime p)] (k : ℕ), 1 ≤ k → ∀ (a b : ℤ), a ≠ 0 → b ≠ 0 → (∀ (G : Type u) [inst : Group G] (x : ZMod (p ^ k) → G) (i : ZMod (p ^ k)), OneSmallMatrixGroupDecidesWordCellularAutomata.wordMap (p ^ k) (OneSmallMatrixGroupDecidesWordCellularAutomata.powerWord a b) x i = x i ^ a * x (i + 1) ^ b) ∧ (Odd p → (↑p : ℤ) ∣ a + b → (p ^ k = 3 → 9 ∣ a + b) → ((∀ r ≥ 1, OneSmallMatrixGroupDecidesWordCellularAutomata.extinctionTime p (p ^ k) (OneSmallMatrixGroupDecidesWordCellularAutomata.powerWord a b) r = (↑(OneSmallMatrixGroupDecidesWordCellularAutomata.tau p (p ^ k) r) : ℕ∞)) ↔ ¬(↑p : ℤ) ∣ a)) ∧ (p = 2 → Even (a + b) → ((∀ r ≥ 1, OneSmallMatrixGroupDecidesWordCellularAutomata.extinctionTime p (p ^ k) (OneSmallMatrixGroupDecidesWordCellularAutomata.powerWord a b) r = (↑(OneSmallMatrixGroupDecidesWordCellularAutomata.tau p (p ^ k) r) : ℕ∞)) ↔ Odd a ∧ Odd b ∧ (a + b) % 4 = 2))"
+    },
+    {
+      "name": "OneSmallMatrixGroupDecidesWordCellularAutomata.isUnitriangular_inv",
+      "statement": "∀ (p r : ℕ) {g : (Matrix (Fin (r + 1)) (Fin (r + 1)) (ZMod p))ˣ}, OneSmallMatrixGroupDecidesWordCellularAutomata.IsUnitriangular p r g → OneSmallMatrixGroupDecidesWordCellularAutomata.IsUnitriangular p r g⁻¹",
+      "statement_sha256": "fc08ae2c313c0ad98a222409bfc7dc72a8241027c8389b69f565c6445a5fd7b5"
+    },
+    {
+      "name": "OneSmallMatrixGroupDecidesWordCellularAutomata.isUnitriangular_mul",
+      "statement": "∀ (p r : ℕ) {g g' : (Matrix (Fin (r + 1)) (Fin (r + 1)) (ZMod p))ˣ}, OneSmallMatrixGroupDecidesWordCellularAutomata.IsUnitriangular p r g → OneSmallMatrixGroupDecidesWordCellularAutomata.IsUnitriangular p r g' → OneSmallMatrixGroupDecidesWordCellularAutomata.IsUnitriangular p r (g * g')",
+      "statement_sha256": "28491fd6f258cb43b8677609f2dd3aec77fc722eac59e068e90324e1a8e1e065"
+    },
+    {
+      "name": "OneSmallMatrixGroupDecidesWordCellularAutomata.isUnitriangular_one",
+      "statement": "∀ (p r : ℕ), OneSmallMatrixGroupDecidesWordCellularAutomata.IsUnitriangular p r 1",
+      "statement_sha256": "cbdcf65d66d5a69fe0bd72f583d04a3727153b3f1e1167cf367ad765b4b55d9b"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "name": "OneSmallMatrixGroupDecidesWordCellularAutomata.part1_extinction",
+      "statement": "∀ (p : ℕ) [Fact (Nat.Prime p)] (k : ℕ), 1 ≤ k → ∀ (W : OneSmallMatrixGroupDecidesWordCellularAutomata.Word), (¬↑p ∣ OneSmallMatrixGroupDecidesWordCellularAutomata.exponentSum W → ∀ r ≥ 1, OneSmallMatrixGroupDecidesWordCellularAutomata.extinctionTime p (p ^ k) W r = ⊤) ∧ (↑p ∣ OneSmallMatrixGroupDecidesWordCellularAutomata.exponentSum W → ∀ r ≥ 1, OneSmallMatrixGroupDecidesWordCellularAutomata.extinctionTime p (p ^ k) W r < ⊤)",
+      "statement_sha256": "9b5bd5390fde3b28d0381614c2939f0bdfcd54381f83ca729087b06d99bc4d1b",
+      "statement_typed": "∀ (p : ℕ) [Fact (Nat.Prime p)] (k : ℕ), 1 ≤ k → ∀ (W : OneSmallMatrixGroupDecidesWordCellularAutomata.Word), (¬(↑p : ℤ) ∣ OneSmallMatrixGroupDecidesWordCellularAutomata.exponentSum W → ∀ r ≥ 1, OneSmallMatrixGroupDecidesWordCellularAutomata.extinctionTime p (p ^ k) W r = ⊤) ∧ ((↑p : ℤ) ∣ OneSmallMatrixGroupDecidesWordCellularAutomata.exponentSum W → ∀ r ≥ 1, OneSmallMatrixGroupDecidesWordCellularAutomata.extinctionTime p (p ^ k) W r < ⊤)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "name": "OneSmallMatrixGroupDecidesWordCellularAutomata.part2_finite_p_groups",
+      "statement": "∀ (p : ℕ) [inst : Fact (Nat.Prime p)] (k : ℕ), 1 ≤ k → ∀ (W : OneSmallMatrixGroupDecidesWordCellularAutomata.Word), ↑p ∣ OneSmallMatrixGroupDecidesWordCellularAutomata.exponentSum W → ∀ (G : Type u) [inst_1 : Group G] [Finite G], IsPGroup p G → ∀ (r : ℕ), 1 ≤ r → (∀ (g : G), (MonoidAlgebra.of (ZMod p) G) g - 1 ∈ OneSmallMatrixGroupDecidesWordCellularAutomata.augmentationIdeal p G ^ (r + 1) → g = 1) → ∀ (t : ℕ), OneSmallMatrixGroupDecidesWordCellularAutomata.tau p (p ^ k) r ≤ t → OneSmallMatrixGroupDecidesWordCellularAutomata.ErasesAt (p ^ k) W G t",
+      "statement_sha256": "2e3e3b6edf36e3628eba741a4f51bb777ede4ab80da35f1bf4df7b99d712be88",
+      "statement_typed": "∀ (p : ℕ) [inst : Fact (Nat.Prime p)] (k : ℕ), 1 ≤ k → ∀ (W : OneSmallMatrixGroupDecidesWordCellularAutomata.Word), (↑p : ℤ) ∣ OneSmallMatrixGroupDecidesWordCellularAutomata.exponentSum W → ∀ (G : Type u) [inst_1 : Group G] [Finite G], IsPGroup p G → ∀ (r : ℕ), 1 ≤ r → (∀ (g : G), (MonoidAlgebra.of (ZMod p) G : G → MonoidAlgebra (ZMod p) G) g - 1 ∈ OneSmallMatrixGroupDecidesWordCellularAutomata.augmentationIdeal p G ^ (r + 1) → g = 1) → ∀ (t : ℕ), OneSmallMatrixGroupDecidesWordCellularAutomata.tau p (p ^ k) r ≤ t → OneSmallMatrixGroupDecidesWordCellularAutomata.ErasesAt (p ^ k) W G t"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℕ∞",
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "name": "OneSmallMatrixGroupDecidesWordCellularAutomata.part2_universal_bound",
+      "statement": "∀ (p : ℕ) [Fact (Nat.Prime p)] (k : ℕ), 1 ≤ k → ∀ (W : OneSmallMatrixGroupDecidesWordCellularAutomata.Word), ↑p ∣ OneSmallMatrixGroupDecidesWordCellularAutomata.exponentSum W → ∀ (r : ℕ), 1 ≤ r → OneSmallMatrixGroupDecidesWordCellularAutomata.extinctionTime p (p ^ k) W r ≤ ↑(OneSmallMatrixGroupDecidesWordCellularAutomata.tau p (p ^ k) r)",
+      "statement_sha256": "107037096928ce08af3522719a2c7aaf6f44443737c59eb6eed9fd0cd01ffd63",
+      "statement_typed": "∀ (p : ℕ) [Fact (Nat.Prime p)] (k : ℕ), 1 ≤ k → ∀ (W : OneSmallMatrixGroupDecidesWordCellularAutomata.Word), (↑p : ℤ) ∣ OneSmallMatrixGroupDecidesWordCellularAutomata.exponentSum W → ∀ (r : ℕ), 1 ≤ r → OneSmallMatrixGroupDecidesWordCellularAutomata.extinctionTime p (p ^ k) W r ≤ (↑(OneSmallMatrixGroupDecidesWordCellularAutomata.tau p (p ^ k) r) : ℕ∞)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℕ∞",
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "name": "OneSmallMatrixGroupDecidesWordCellularAutomata.part3_one_group_decides",
+      "statement": "∀ (p : ℕ) [Fact (Nat.Prime p)] (k : ℕ), 1 ≤ k → ∀ (W : OneSmallMatrixGroupDecidesWordCellularAutomata.Word), ↑p ∣ OneSmallMatrixGroupDecidesWordCellularAutomata.exponentSum W → (p = 3 ∧ p ^ k = 3 → 9 ∣ OneSmallMatrixGroupDecidesWordCellularAutomata.exponentSum W) → [∀ r ≥ 1, OneSmallMatrixGroupDecidesWordCellularAutomata.extinctionTime p (p ^ k) W r = ↑(OneSmallMatrixGroupDecidesWordCellularAutomata.tau p (p ^ k) r), OneSmallMatrixGroupDecidesWordCellularAutomata.extinctionTime p (p ^ k) W (if p = 2 then 3 else 2) = ↑(OneSmallMatrixGroupDecidesWordCellularAutomata.tau p (p ^ k) (if p = 2 then 3 else 2)), OneSmallMatrixGroupDecidesWordCellularAutomata.IsFull p W].TFAE",
+      "statement_sha256": "fde74741babcf21c8e22e6f735fd935bd46051ccb9e2d007a7c92502016e65a3",
+      "statement_typed": "∀ (p : ℕ) [Fact (Nat.Prime p)] (k : ℕ), 1 ≤ k → ∀ (W : OneSmallMatrixGroupDecidesWordCellularAutomata.Word), (↑p : ℤ) ∣ OneSmallMatrixGroupDecidesWordCellularAutomata.exponentSum W → (p = 3 ∧ p ^ k = 3 → 9 ∣ OneSmallMatrixGroupDecidesWordCellularAutomata.exponentSum W) → [∀ r ≥ 1, OneSmallMatrixGroupDecidesWordCellularAutomata.extinctionTime p (p ^ k) W r = (↑(OneSmallMatrixGroupDecidesWordCellularAutomata.tau p (p ^ k) r) : ℕ∞), OneSmallMatrixGroupDecidesWordCellularAutomata.extinctionTime p (p ^ k) W (if p = 2 then 3 else 2) = (↑(OneSmallMatrixGroupDecidesWordCellularAutomata.tau p (p ^ k) (if p = 2 then 3 else 2)) : ℕ∞), OneSmallMatrixGroupDecidesWordCellularAutomata.IsFull p W].TFAE"
+    },
+    {
+      "name": "OneSmallMatrixGroupDecidesWordCellularAutomata.part3_tau_values",
+      "statement": "∀ (p : ℕ) [Fact (Nat.Prime p)] (k : ℕ), 1 ≤ k → (Odd p → 2 * OneSmallMatrixGroupDecidesWordCellularAutomata.tau p (p ^ k) 2 + 1 = 3 * p ^ k) ∧ (p = 2 → 4 ≤ p ^ k → 4 * OneSmallMatrixGroupDecidesWordCellularAutomata.tau p (p ^ k) 3 = 7 * p ^ k) ∧ (p = 2 → p ^ k = 2 → OneSmallMatrixGroupDecidesWordCellularAutomata.tau p (p ^ k) 3 = 4)",
+      "statement_sha256": "2703bb3eb075f42feb1c2b72b6dd3a755aa9d7a1ff9e2fe48bf394c5ac01dda8"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ",
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "name": "OneSmallMatrixGroupDecidesWordCellularAutomata.part4_rate_gap",
+      "statement": "∀ (p : ℕ) [Fact (Nat.Prime p)] (k : ℕ), 1 ≤ k → ∀ (W : OneSmallMatrixGroupDecidesWordCellularAutomata.Word), ↑p ∣ OneSmallMatrixGroupDecidesWordCellularAutomata.exponentSum W → (p = 3 ∧ p ^ k = 3 → 9 ∣ OneSmallMatrixGroupDecidesWordCellularAutomata.exponentSum W) → (OneSmallMatrixGroupDecidesWordCellularAutomata.IsFull p W → Filter.Tendsto (fun (r : ℕ) => ↑(OneSmallMatrixGroupDecidesWordCellularAutomata.extinctionTime p (p ^ k) W r).toNat / Real.log ↑r) Filter.atTop (nhds (1 / Real.log (OneSmallMatrixGroupDecidesWordCellularAutomata.growthRoot (OneSmallMatrixGroupDecidesWordCellularAutomata.oddSpan p (p ^ k)))))) ∧ (¬OneSmallMatrixGroupDecidesWordCellularAutomata.IsFull p W → Filter.limsup (fun (r : ℕ) => ↑(↑(OneSmallMatrixGroupDecidesWordCellularAutomata.extinctionTime p (p ^ k) W r).toNat / Real.log ↑r)) Filter.atTop < ↑(1 / Real.log (OneSmallMatrixGroupDecidesWordCellularAutomata.growthRoot (OneSmallMatrixGroupDecidesWordCellularAutomata.oddSpan p (p ^ k)))))",
+      "statement_sha256": "bcaec2a556a4597ad41d757f97916e2686b9c24b74b5164a8dad617fc4d689b4",
+      "statement_typed": "∀ (p : ℕ) [Fact (Nat.Prime p)] (k : ℕ), 1 ≤ k → ∀ (W : OneSmallMatrixGroupDecidesWordCellularAutomata.Word), (↑p : ℤ) ∣ OneSmallMatrixGroupDecidesWordCellularAutomata.exponentSum W → (p = 3 ∧ p ^ k = 3 → 9 ∣ OneSmallMatrixGroupDecidesWordCellularAutomata.exponentSum W) → (OneSmallMatrixGroupDecidesWordCellularAutomata.IsFull p W → Filter.Tendsto (fun (r : ℕ) => (↑(OneSmallMatrixGroupDecidesWordCellularAutomata.extinctionTime p (p ^ k) W r).toNat : ℝ) / Real.log (↑r : ℝ)) Filter.atTop (nhds (1 / Real.log (OneSmallMatrixGroupDecidesWordCellularAutomata.growthRoot (OneSmallMatrixGroupDecidesWordCellularAutomata.oddSpan p (p ^ k)))))) ∧ (¬OneSmallMatrixGroupDecidesWordCellularAutomata.IsFull p W → Filter.limsup (fun (r : ℕ) => (↑((↑(OneSmallMatrixGroupDecidesWordCellularAutomata.extinctionTime p (p ^ k) W r).toNat : ℝ) / Real.log (↑r : ℝ)) : EReal)) Filter.atTop < (↑(1 / Real.log (OneSmallMatrixGroupDecidesWordCellularAutomata.growthRoot (OneSmallMatrixGroupDecidesWordCellularAutomata.oddSpan p (p ^ k)))) : EReal))"
+    },
+    {
+      "cast_targets": [
+        "Int.cast : ℤ → ℝ",
+        "Nat.cast : ℕ → ℕ∞",
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "OneSmallMatrixGroupDecidesWordCellularAutomata.part5_four_divides",
+      "statement": "∀ (k : ℕ), 1 ≤ k → ∀ (W : OneSmallMatrixGroupDecidesWordCellularAutomata.Word), 4 ∣ OneSmallMatrixGroupDecidesWordCellularAutomata.exponentSum W → ∀ (r : ℕ), 1 ≤ r → ∃ (t : ℕ), OneSmallMatrixGroupDecidesWordCellularAutomata.extinctionTime 2 (2 ^ k) W r = ↑t ∧ ↑t ≤ 2 ^ k + 2 ^ k / 2 * Real.logb 2 ↑r ∧ (Odd (OneSmallMatrixGroupDecidesWordCellularAutomata.indexSum W) → 2 ^ k / 2 * (↑⌊Real.logb 2 ↑r⌋ + 1) ≤ ↑t)",
+      "statement_sha256": "c2b5c05a0782a27822b815f407f29bd71c6d34ba7cc352dedcf2445ec03f7591",
+      "statement_typed": "∀ (k : ℕ), 1 ≤ k → ∀ (W : OneSmallMatrixGroupDecidesWordCellularAutomata.Word), 4 ∣ OneSmallMatrixGroupDecidesWordCellularAutomata.exponentSum W → ∀ (r : ℕ), 1 ≤ r → ∃ (t : ℕ), OneSmallMatrixGroupDecidesWordCellularAutomata.extinctionTime 2 (2 ^ k) W r = (↑t : ℕ∞) ∧ (↑t : ℝ) ≤ 2 ^ k + 2 ^ k / 2 * Real.logb 2 (↑r : ℝ) ∧ (Odd (OneSmallMatrixGroupDecidesWordCellularAutomata.indexSum W) → 2 ^ k / 2 * ((↑⌊Real.logb 2 (↑r : ℝ)⌋ : ℝ) + 1) ≤ (↑t : ℝ))"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℕ∞"
+      ],
+      "name": "OneSmallMatrixGroupDecidesWordCellularAutomata.part6_example_three",
+      "statement": "OneSmallMatrixGroupDecidesWordCellularAutomata.exponentSum [(0, 1), (1, 1), (1, 1)] = 3 ∧ OneSmallMatrixGroupDecidesWordCellularAutomata.indexSum [(0, 1), (1, 1), (1, 1)] = 2 ∧ OneSmallMatrixGroupDecidesWordCellularAutomata.pairSum [(0, 1), (1, 1), (1, 1)] = 2 ∧ OneSmallMatrixGroupDecidesWordCellularAutomata.IsFull 3 [(0, 1), (1, 1), (1, 1)] ∧ OneSmallMatrixGroupDecidesWordCellularAutomata.extinctionTime 3 3 [(0, 1), (1, 1), (1, 1)] 5 = 5 ∧ OneSmallMatrixGroupDecidesWordCellularAutomata.tau 3 3 5 = 6 ∧ ¬∀ r ≥ 1, OneSmallMatrixGroupDecidesWordCellularAutomata.extinctionTime 3 3 [(0, 1), (1, 1), (1, 1)] r = ↑(OneSmallMatrixGroupDecidesWordCellularAutomata.tau 3 3 r)",
+      "statement_sha256": "40534607710a51b8c577bf7f468216f005bd1245e167b8399d30369158da1e41",
+      "statement_typed": "OneSmallMatrixGroupDecidesWordCellularAutomata.exponentSum [(0, 1), (1, 1), (1, 1)] = 3 ∧ OneSmallMatrixGroupDecidesWordCellularAutomata.indexSum [(0, 1), (1, 1), (1, 1)] = 2 ∧ OneSmallMatrixGroupDecidesWordCellularAutomata.pairSum [(0, 1), (1, 1), (1, 1)] = 2 ∧ OneSmallMatrixGroupDecidesWordCellularAutomata.IsFull 3 [(0, 1), (1, 1), (1, 1)] ∧ OneSmallMatrixGroupDecidesWordCellularAutomata.extinctionTime 3 3 [(0, 1), (1, 1), (1, 1)] 5 = 5 ∧ OneSmallMatrixGroupDecidesWordCellularAutomata.tau 3 3 5 = 6 ∧ ¬∀ r ≥ 1, OneSmallMatrixGroupDecidesWordCellularAutomata.extinctionTime 3 3 [(0, 1), (1, 1), (1, 1)] r = (↑(OneSmallMatrixGroupDecidesWordCellularAutomata.tau 3 3 r) : ℕ∞)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℕ∞"
+      ],
+      "name": "OneSmallMatrixGroupDecidesWordCellularAutomata.part6_example_two",
+      "statement": "2 ∣ OneSmallMatrixGroupDecidesWordCellularAutomata.exponentSum [(0, -1), (1, 1)] ∧ OneSmallMatrixGroupDecidesWordCellularAutomata.extinctionTime 2 2 [(0, -1), (1, 1)] 2 = 3 ∧ OneSmallMatrixGroupDecidesWordCellularAutomata.tau 2 2 2 = 3 ∧ OneSmallMatrixGroupDecidesWordCellularAutomata.extinctionTime 2 2 [(0, -1), (1, 1)] 3 = 3 ∧ OneSmallMatrixGroupDecidesWordCellularAutomata.tau 2 2 3 = 4 ∧ ¬∀ r ≥ 1, OneSmallMatrixGroupDecidesWordCellularAutomata.extinctionTime 2 2 [(0, -1), (1, 1)] r = ↑(OneSmallMatrixGroupDecidesWordCellularAutomata.tau 2 2 r)",
+      "statement_sha256": "2479a4eadd37bac9d19923fbbc4eaf32d541c1f8b45e5187de407dff8020f187",
+      "statement_typed": "2 ∣ OneSmallMatrixGroupDecidesWordCellularAutomata.exponentSum [(0, -1), (1, 1)] ∧ OneSmallMatrixGroupDecidesWordCellularAutomata.extinctionTime 2 2 [(0, -1), (1, 1)] 2 = 3 ∧ OneSmallMatrixGroupDecidesWordCellularAutomata.tau 2 2 2 = 3 ∧ OneSmallMatrixGroupDecidesWordCellularAutomata.extinctionTime 2 2 [(0, -1), (1, 1)] 3 = 3 ∧ OneSmallMatrixGroupDecidesWordCellularAutomata.tau 2 2 3 = 4 ∧ ¬∀ r ≥ 1, OneSmallMatrixGroupDecidesWordCellularAutomata.extinctionTime 2 2 [(0, -1), (1, 1)] r = (↑(OneSmallMatrixGroupDecidesWordCellularAutomata.tau 2 2 r) : ℕ∞)"
+    },
+    {
+      "name": "OneSmallMatrixGroupDecidesWordCellularAutomata.recurrence_well_defined",
+      "statement": "∀ (p : ℕ) [Fact (Nat.Prime p)] (k : ℕ), 1 ≤ k → Odd (OneSmallMatrixGroupDecidesWordCellularAutomata.oddSpan p (p ^ k)) ∧ 3 ≤ OneSmallMatrixGroupDecidesWordCellularAutomata.oddSpan p (p ^ k) ∧ (∀ u < OneSmallMatrixGroupDecidesWordCellularAutomata.oddSpan p (p ^ k), OneSmallMatrixGroupDecidesWordCellularAutomata.minPlus (OneSmallMatrixGroupDecidesWordCellularAutomata.oddSpan p (p ^ k)) u = 1) ∧ (∀ u ≥ OneSmallMatrixGroupDecidesWordCellularAutomata.oddSpan p (p ^ k), IsLeast {v : ℕ | ∃ (i : ℕ), 1 ≤ i ∧ i ≤ (OneSmallMatrixGroupDecidesWordCellularAutomata.oddSpan p (p ^ k) - 1) / 2 ∧ v = OneSmallMatrixGroupDecidesWordCellularAutomata.minPlus (OneSmallMatrixGroupDecidesWordCellularAutomata.oddSpan p (p ^ k)) (u - i) + OneSmallMatrixGroupDecidesWordCellularAutomata.minPlus (OneSmallMatrixGroupDecidesWordCellularAutomata.oddSpan p (p ^ k)) (u - OneSmallMatrixGroupDecidesWordCellularAutomata.oddSpan p (p ^ k) + i)} (OneSmallMatrixGroupDecidesWordCellularAutomata.minPlus (OneSmallMatrixGroupDecidesWordCellularAutomata.oddSpan p (p ^ k)) u)) ∧ (∀ (r : ℕ), IsLeast {t : ℕ | r < OneSmallMatrixGroupDecidesWordCellularAutomata.minPlus (OneSmallMatrixGroupDecidesWordCellularAutomata.oddSpan p (p ^ k)) (t + OneSmallMatrixGroupDecidesWordCellularAutomata.shift p)} (OneSmallMatrixGroupDecidesWordCellularAutomata.tau p (p ^ k) r)) ∧ 1 < OneSmallMatrixGroupDecidesWordCellularAutomata.growthRoot (OneSmallMatrixGroupDecidesWordCellularAutomata.oddSpan p (p ^ k)) ∧ OneSmallMatrixGroupDecidesWordCellularAutomata.growthRoot (OneSmallMatrixGroupDecidesWordCellularAutomata.oddSpan p (p ^ k)) ^ ((OneSmallMatrixGroupDecidesWordCellularAutomata.oddSpan p (p ^ k) + 1) / 2) = OneSmallMatrixGroupDecidesWordCellularAutomata.growthRoot (OneSmallMatrixGroupDecidesWordCellularAutomata.oddSpan p (p ^ k)) + 1 ∧ ∀ (x : ℝ), 1 < x → x ^ ((OneSmallMatrixGroupDecidesWordCellularAutomata.oddSpan p (p ^ k) + 1) / 2) = x + 1 → x = OneSmallMatrixGroupDecidesWordCellularAutomata.growthRoot (OneSmallMatrixGroupDecidesWordCellularAutomata.oddSpan p (p ^ k))",
+      "statement_sha256": "5b01b3050a085b8d1ae90aa0d901a62d1d22fb633262390d432d3b2fb05a9a7a"
+    },
+    {
+      "name": "OneSmallMatrixGroupDecidesWordCellularAutomata.sub_add_index_lt",
+      "statement": "∀ {m u i : ℕ}, ¬u < m → 1 ≤ i ∧ i ≤ (m - 1) / 2 → u - m + i < u",
+      "statement_sha256": "9d489f61ecdf155ee721a6ac3b67706988556b56ca127448bb9b0a2d28db1dfb"
+    },
+    {
+      "name": "OneSmallMatrixGroupDecidesWordCellularAutomata.sub_index_lt",
+      "statement": "∀ {m u i : ℕ}, ¬u < m → 1 ≤ i ∧ i ≤ (m - 1) / 2 → u - i < u",
+      "statement_sha256": "f6886385816089271ad7bc7a567024d2e0404013b42ed3fd330a2086c56abf2b"
+    },
+    {
+      "cast_targets": [
+        "Int.cast : ℤ → ℝ",
+        "Nat.cast : ℕ → ℕ∞",
+        "Nat.cast : ℕ → ℝ",
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "name": "OneSmallMatrixGroupDecidesWordCellularAutomata.word_automata_extinction_law",
+      "statement": "∀ (p : ℕ) [inst : Fact (Nat.Prime p)] (k : ℕ), 1 ≤ k → ∀ (W : OneSmallMatrixGroupDecidesWordCellularAutomata.Word), (∀ r ≥ 1, {t : ℕ | r < OneSmallMatrixGroupDecidesWordCellularAutomata.minPlus (OneSmallMatrixGroupDecidesWordCellularAutomata.oddSpan p (p ^ k)) (t + OneSmallMatrixGroupDecidesWordCellularAutomata.shift p)}.Nonempty) ∧ (¬↑p ∣ OneSmallMatrixGroupDecidesWordCellularAutomata.exponentSum W → ∀ r ≥ 1, OneSmallMatrixGroupDecidesWordCellularAutomata.extinctionTime p (p ^ k) W r = ⊤) ∧ (↑p ∣ OneSmallMatrixGroupDecidesWordCellularAutomata.exponentSum W → (∀ r ≥ 1, OneSmallMatrixGroupDecidesWordCellularAutomata.extinctionTime p (p ^ k) W r < ⊤ ∧ OneSmallMatrixGroupDecidesWordCellularAutomata.extinctionTime p (p ^ k) W r ≤ ↑(OneSmallMatrixGroupDecidesWordCellularAutomata.tau p (p ^ k) r)) ∧ (∀ (G : Type u) [inst_1 : Group G] [Finite G], IsPGroup p G → ∀ r ≥ 1, (∀ (g : G), (MonoidAlgebra.of (ZMod p) G) g - 1 ∈ OneSmallMatrixGroupDecidesWordCellularAutomata.augmentationIdeal p G ^ (r + 1) → g = 1) → ∀ t ≥ OneSmallMatrixGroupDecidesWordCellularAutomata.tau p (p ^ k) r, OneSmallMatrixGroupDecidesWordCellularAutomata.ErasesAt (p ^ k) W G t) ∧ ((p = 3 ∧ p ^ k = 3 → 9 ∣ OneSmallMatrixGroupDecidesWordCellularAutomata.exponentSum W) → [∀ r ≥ 1, OneSmallMatrixGroupDecidesWordCellularAutomata.extinctionTime p (p ^ k) W r = ↑(OneSmallMatrixGroupDecidesWordCellularAutomata.tau p (p ^ k) r), OneSmallMatrixGroupDecidesWordCellularAutomata.extinctionTime p (p ^ k) W (if p = 2 then 3 else 2) = ↑(OneSmallMatrixGroupDecidesWordCellularAutomata.tau p (p ^ k) (if p = 2 then 3 else 2)), OneSmallMatrixGroupDecidesWordCellularAutomata.IsFull p W].TFAE ∧ (OneSmallMatrixGroupDecidesWordCellularAutomata.IsFull p W → Filter.Tendsto (fun (r : ℕ) => ↑(OneSmallMatrixGroupDecidesWordCellularAutomata.extinctionTime p (p ^ k) W r).toNat / Real.log ↑r) Filter.atTop (nhds (1 / Real.log (OneSmallMatrixGroupDecidesWordCellularAutomata.growthRoot (OneSmallMatrixGroupDecidesWordCellularAutomata.oddSpan p (p ^ k)))))) ∧ (¬OneSmallMatrixGroupDecidesWordCellularAutomata.IsFull p W → Filter.limsup (fun (r : ℕ) => ↑(↑(OneSmallMatrixGroupDecidesWordCellularAutomata.extinctionTime p (p ^ k) W r).toNat / Real.log ↑r)) Filter.atTop < ↑(1 / Real.log (OneSmallMatrixGroupDecidesWordCellularAutomata.growthRoot (OneSmallMatrixGroupDecidesWordCellularAutomata.oddSpan p (p ^ k)))))) ∧ (p = 2 → 4 ∣ OneSmallMatrixGroupDecidesWordCellularAutomata.exponentSum W → ∀ r ≥ 1, ↑(OneSmallMatrixGroupDecidesWordCellularAutomata.extinctionTime p (p ^ k) W r).toNat ≤ ↑p ^ k + ↑p ^ k / 2 * Real.logb 2 ↑r ∧ (Odd (OneSmallMatrixGroupDecidesWordCellularAutomata.indexSum W) → ↑p ^ k / 2 * (↑⌊Real.logb 2 ↑r⌋ + 1) ≤ ↑(OneSmallMatrixGroupDecidesWordCellularAutomata.extinctionTime p (p ^ k) W r).toNat)))",
+      "statement_sha256": "21173499a193487187efae5c7a1287d1ee74847d6c769efb06bfd6bb86dcdd98",
+      "statement_typed": "∀ (p : ℕ) [inst : Fact (Nat.Prime p)] (k : ℕ), 1 ≤ k → ∀ (W : OneSmallMatrixGroupDecidesWordCellularAutomata.Word), (∀ r ≥ 1, {t : ℕ | r < OneSmallMatrixGroupDecidesWordCellularAutomata.minPlus (OneSmallMatrixGroupDecidesWordCellularAutomata.oddSpan p (p ^ k)) (t + OneSmallMatrixGroupDecidesWordCellularAutomata.shift p)}.Nonempty) ∧ (¬(↑p : ℤ) ∣ OneSmallMatrixGroupDecidesWordCellularAutomata.exponentSum W → ∀ r ≥ 1, OneSmallMatrixGroupDecidesWordCellularAutomata.extinctionTime p (p ^ k) W r = ⊤) ∧ ((↑p : ℤ) ∣ OneSmallMatrixGroupDecidesWordCellularAutomata.exponentSum W → (∀ r ≥ 1, OneSmallMatrixGroupDecidesWordCellularAutomata.extinctionTime p (p ^ k) W r < ⊤ ∧ OneSmallMatrixGroupDecidesWordCellularAutomata.extinctionTime p (p ^ k) W r ≤ (↑(OneSmallMatrixGroupDecidesWordCellularAutomata.tau p (p ^ k) r) : ℕ∞)) ∧ (∀ (G : Type u) [inst_1 : Group G] [Finite G], IsPGroup p G → ∀ r ≥ 1, (∀ (g : G), (MonoidAlgebra.of (ZMod p) G : G → MonoidAlgebra (ZMod p) G) g - 1 ∈ OneSmallMatrixGroupDecidesWordCellularAutomata.augmentationIdeal p G ^ (r + 1) → g = 1) → ∀ t ≥ OneSmallMatrixGroupDecidesWordCellularAutomata.tau p (p ^ k) r, OneSmallMatrixGroupDecidesWordCellularAutomata.ErasesAt (p ^ k) W G t) ∧ ((p = 3 ∧ p ^ k = 3 → 9 ∣ OneSmallMatrixGroupDecidesWordCellularAutomata.exponentSum W) → [∀ r ≥ 1, OneSmallMatrixGroupDecidesWordCellularAutomata.extinctionTime p (p ^ k) W r = (↑(OneSmallMatrixGroupDecidesWordCellularAutomata.tau p (p ^ k) r) : ℕ∞), OneSmallMatrixGroupDecidesWordCellularAutomata.extinctionTime p (p ^ k) W (if p = 2 then 3 else 2) = (↑(OneSmallMatrixGroupDecidesWordCellularAutomata.tau p (p ^ k) (if p = 2 then 3 else 2)) : ℕ∞), OneSmallMatrixGroupDecidesWordCellularAutomata.IsFull p W].TFAE ∧ (OneSmallMatrixGroupDecidesWordCellularAutomata.IsFull p W → Filter.Tendsto (fun (r : ℕ) => (↑(OneSmallMatrixGroupDecidesWordCellularAutomata.extinctionTime p (p ^ k) W r).toNat : ℝ) / Real.log (↑r : ℝ)) Filter.atTop (nhds (1 / Real.log (OneSmallMatrixGroupDecidesWordCellularAutomata.growthRoot (OneSmallMatrixGroupDecidesWordCellularAutomata.oddSpan p (p ^ k)))))) ∧ (¬OneSmallMatrixGroupDecidesWordCellularAutomata.IsFull p W → Filter.limsup (fun (r : ℕ) => (↑((↑(OneSmallMatrixGroupDecidesWordCellularAutomata.extinctionTime p (p ^ k) W r).toNat : ℝ) / Real.log (↑r : ℝ)) : EReal)) Filter.atTop < (↑(1 / Real.log (OneSmallMatrixGroupDecidesWordCellularAutomata.growthRoot (OneSmallMatrixGroupDecidesWordCellularAutomata.oddSpan p (p ^ k)))) : EReal))) ∧ (p = 2 → 4 ∣ OneSmallMatrixGroupDecidesWordCellularAutomata.exponentSum W → ∀ r ≥ 1, (↑(OneSmallMatrixGroupDecidesWordCellularAutomata.extinctionTime p (p ^ k) W r).toNat : ℝ) ≤ (↑p : ℝ) ^ k + (↑p : ℝ) ^ k / 2 * Real.logb 2 (↑r : ℝ) ∧ (Odd (OneSmallMatrixGroupDecidesWordCellularAutomata.indexSum W) → (↑p : ℝ) ^ k / 2 * ((↑⌊Real.logb 2 (↑r : ℝ)⌋ : ℝ) + 1) ≤ (↑(OneSmallMatrixGroupDecidesWordCellularAutomata.extinctionTime p (p ^ k) W r).toNat : ℝ))))"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "OneSmallMatrixGroupDecidesWordCellularAutomata.recurrence_well_defined",
+    "OneSmallMatrixGroupDecidesWordCellularAutomata.part1_extinction",
+    "OneSmallMatrixGroupDecidesWordCellularAutomata.part2_universal_bound",
+    "OneSmallMatrixGroupDecidesWordCellularAutomata.part2_finite_p_groups",
+    "OneSmallMatrixGroupDecidesWordCellularAutomata.part3_one_group_decides",
+    "OneSmallMatrixGroupDecidesWordCellularAutomata.part3_tau_values",
+    "OneSmallMatrixGroupDecidesWordCellularAutomata.part4_rate_gap",
+    "OneSmallMatrixGroupDecidesWordCellularAutomata.part5_four_divides",
+    "OneSmallMatrixGroupDecidesWordCellularAutomata.part6_example_three",
+    "OneSmallMatrixGroupDecidesWordCellularAutomata.part6_example_two",
+    "OneSmallMatrixGroupDecidesWordCellularAutomata.corollary_two_site_power_rules",
+    "OneSmallMatrixGroupDecidesWordCellularAutomata.corollary_basic_rules",
+    "OneSmallMatrixGroupDecidesWordCellularAutomata.word_automata_extinction_law"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": false
+}

@@ -1,0 +1,557 @@
+{
+  "schema_version": 2,
+  "sources_sha256": "179be3a133e0c09c54a4d6dde87fdc23dbff30a8b580ff301e95fdc17558ac84",
+  "discipline": "tcs",
+  "scope": {
+    "axiom_reports": 341,
+    "compared_theorems": 13,
+    "supporting": 328,
+    "note": "OneSmallMatrixGroupDecidesWordCellularAutomata/Verify.lean runs #print axioms on 341 declarations: the 13 library theorems that prove the statements compared in Challenge.lean and 328 other declarations. Verify.lean queries no other declaration, and a program wrote these counts from Lean's own list after the audit. The is_main field is the auditor's own mark on this record's claims, not a count of the companion paper's main results. It marks only C13, the claim that quotes the finding's summary. Its theorem word_automata_extinction_law states C2, C3, C4, C5, C7 and C8 together. The companion paper keeps its own list, with ten main results, and their Lean theorems are those of the claims numbered C2 to C10 and C13 in this record. A claim marked false here is still compared and graded: C1 to C13 all have the grade exact. After the audit, AI systems corrected the wording of this record. Each new passage was then read by an AI system in a separate session that had not written it."
+  },
+  "claims": [
+    {
+      "id": "C1",
+      "informal_statement": "So m is odd and m >= 3. [...] D_m(u) = 1 if u < m; D_m(u) = min over integers i with 1 <= i <= (m-1)/2 of ( D_m(u-i) + D_m(u-m+i) ) if u >= m. [...] tau_p(r,n) = min{ integer t >= 0 : D_m(t+e) > r }. Let lambda_m be the unique real number x > 1 with x^((m+1)/2) = x + 1. [...] The set defining tau_p(r,n) is nonempty for every integer r >= 1.",
+      "lean_theorem": "OneSmallMatrixGroupDecidesWordCellularAutomata.recurrence_well_defined",
+      "lean_statement_sha256": "5b01b3050a085b8d1ae90aa0d901a62d1d22fb633262390d432d3b2fb05a9a7a",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "OneSmallMatrixGroupDecidesWordCellularAutomata.Sanity.recurrence_well_defined_nonvacuous",
+      "justification": "OneSmallMatrixGroupDecidesWordCellularAutomata.recurrence_well_defined proves, for every prime p and k >= 1 with n = p^k, that m is odd and at least 3, that D_m(u) = 1 below m, that the minimum in the recurrence is attained for every u >= m, that tau is the least element of its set for every natural r (so the set is nonempty), and that OneSmallMatrixGroupDecidesWordCellularAutomata.growthRoot is the one real x > 1 with the stated equation. The case r = 0 is extra. It takes no published theorem as a premise."
+    },
+    {
+      "id": "C2",
+      "informal_statement": "If p does not divide s(W), then T_W(r,n) = infinity for every integer r >= 1. If p divides s(W), then T_W(r,n) is finite for every integer r >= 1.",
+      "lean_theorem": "OneSmallMatrixGroupDecidesWordCellularAutomata.part1_extinction",
+      "lean_statement_sha256": "9b5bd5390fde3b28d0381614c2939f0bdfcd54381f83ca729087b06d99bc4d1b",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "OneSmallMatrixGroupDecidesWordCellularAutomata.Sanity.part1_extinction_nonvacuous",
+      "justification": "OneSmallMatrixGroupDecidesWordCellularAutomata.part1_extinction states both halves for every r >= 1 and every word, the empty word included. Infinity is the top element of the extended naturals. It takes no published theorem as a premise."
+    },
+    {
+      "id": "C3",
+      "informal_statement": "If p divides s(W), then T_W(r,n) <= tau_p(r,n) for every integer r >= 1.",
+      "lean_theorem": "OneSmallMatrixGroupDecidesWordCellularAutomata.part2_universal_bound",
+      "lean_statement_sha256": "107037096928ce08af3522719a2c7aaf6f44443737c59eb6eed9fd0cd01ffd63",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "OneSmallMatrixGroupDecidesWordCellularAutomata.Sanity.part2_universal_bound_nonvacuous",
+      "justification": "OneSmallMatrixGroupDecidesWordCellularAutomata.part2_universal_bound states the inequality in the extended naturals for every prime p, k >= 1, r >= 1 and every word whose exponent sum p divides, with no exception at p = n = 3. It takes no published theorem as a premise."
+    },
+    {
+      "id": "C4",
+      "informal_statement": "More generally, let p divide s(W), let G be a finite p-group, let I be the augmentation ideal of the group algebra F_p[G] (the elements whose coefficients have sum 0), and let r >= 1 be an integer such that the identity is the only g in G with g - 1 in I^(r+1). Then F_W^t(x) is the all-identity configuration for every configuration x with entries in G and every integer t >= tau_p(r,n).",
+      "lean_theorem": "OneSmallMatrixGroupDecidesWordCellularAutomata.part2_finite_p_groups",
+      "lean_statement_sha256": "2e3e3b6edf36e3628eba741a4f51bb777ede4ab80da35f1bf4df7b99d712be88",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "OneSmallMatrixGroupDecidesWordCellularAutomata.Sanity.part2_finite_p_groups_nonvacuous",
+      "justification": "OneSmallMatrixGroupDecidesWordCellularAutomata.part2_finite_p_groups quantifies over every finite p-group in any universe, uses the same cutoff on g - 1 in I^(r+1), and gives erasure at every t >= tau. Since r + 1 >= 2, the power of the subspace is the power of the ideal. It takes no published theorem as a premise."
+    },
+    {
+      "id": "C5",
+      "informal_statement": "Let p divide s(W); if p = n = 3, assume in addition that 9 divides s(W). Put r_0 = 2 if p is odd and r_0 = 3 if p = 2. Then the following three statements are equivalent. (i) T_W(r,n) = tau_p(r,n) for every integer r >= 1. (ii) T_W(r_0,n) = tau_p(r_0,n). (iii) W is full.",
+      "lean_theorem": "OneSmallMatrixGroupDecidesWordCellularAutomata.part3_one_group_decides",
+      "lean_statement_sha256": "fde74741babcf21c8e22e6f735fd935bd46051ccb9e2d007a7c92502016e65a3",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "OneSmallMatrixGroupDecidesWordCellularAutomata.Sanity.part3_one_group_decides_nonvacuous",
+      "justification": "OneSmallMatrixGroupDecidesWordCellularAutomata.part3_one_group_decides lists (i), (ii) and (iii) in the order of the source as equivalent. Its assumption on 9 applies exactly when p = 3 and p^k = 3, and r_0 is 3 for p = 2 and 2 otherwise. It takes no published theorem as a premise."
+    },
+    {
+      "id": "C6",
+      "informal_statement": "2 tau_p(2,n) + 1 = 3n for odd p, 4 tau_2(3,n) = 7n for p = 2 and n >= 4, and tau_2(3,2) = 4.",
+      "lean_theorem": "OneSmallMatrixGroupDecidesWordCellularAutomata.part3_tau_values",
+      "lean_statement_sha256": "2703bb3eb075f42feb1c2b72b6dd3a755aa9d7a1ff9e2fe48bf394c5ac01dda8",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "OneSmallMatrixGroupDecidesWordCellularAutomata.Sanity.part3_tau_values_nonvacuous",
+      "justification": "OneSmallMatrixGroupDecidesWordCellularAutomata.part3_tau_values gives 2 tau + 1 = 3n for odd p, 4 tau = 7n for p = 2 and n >= 4, and tau = 4 for p = n = 2. These equations of natural numbers are equivalent to the quotients in the source, with no rounding. It takes no published theorem as a premise."
+    },
+    {
+      "id": "C7",
+      "informal_statement": "Make the assumptions of part 3 on p, n and W, and keep p, n, W fixed. If W is full, then T_W(r,n)/log r tends to 1/log lambda_m as r tends to infinity. If W is not full, then the upper limit of T_W(r,n)/log r as r tends to infinity is strictly less than 1/log lambda_m.",
+      "lean_theorem": "OneSmallMatrixGroupDecidesWordCellularAutomata.part4_rate_gap",
+      "lean_statement_sha256": "bcaec2a556a4597ad41d757f97916e2686b9c24b74b5164a8dad617fc4d689b4",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "OneSmallMatrixGroupDecidesWordCellularAutomata.Sanity.part4_rate_gap_nonvacuous",
+      "justification": "OneSmallMatrixGroupDecidesWordCellularAutomata.part4_rate_gap has the assumptions of Part 3 and fixed p, k and W. It gives a true limit for full words and a strict inequality for the upper limit in the extended reals otherwise. The conversion of the extinction time to a natural number loses nothing for r >= 1, because OneSmallMatrixGroupDecidesWordCellularAutomata.part1_extinction makes it finite under the same divisibility. It takes no published theorem as a premise."
+    },
+    {
+      "id": "C8",
+      "informal_statement": "Let p = 2 and let 4 divide s(W). Then T_W(r,n) <= n + (n/2) log_2 r for every integer r >= 1. If in addition c(W) is odd, then also T_W(r,n) >= (n/2)(floor(log_2 r) + 1) for every integer r >= 1.",
+      "lean_theorem": "OneSmallMatrixGroupDecidesWordCellularAutomata.part5_four_divides",
+      "lean_statement_sha256": "c2b5c05a0782a27822b815f407f29bd71c6d34ba7cc352dedcf2445ec03f7591",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "OneSmallMatrixGroupDecidesWordCellularAutomata.Sanity.part5_four_divides_nonvacuous",
+      "justification": "OneSmallMatrixGroupDecidesWordCellularAutomata.part5_four_divides says that the extinction time is a natural number t and gives both real inequalities for every r >= 1, the lower one when c(W) is odd. The division n/2 is real division and the floor is the integer floor. It takes no published theorem as a premise."
+    },
+    {
+      "id": "C9",
+      "informal_statement": "For p = n = 3 and W = y_0 y_1 y_1 one has s(W) = 3, c(W) = 2, A(W) = 2, so W is full, but T_W(5,3) = 5 while tau_3(5,3) = 6. So the additional assumption in part 3 cannot be omitted.",
+      "lean_theorem": "OneSmallMatrixGroupDecidesWordCellularAutomata.part6_example_three",
+      "lean_statement_sha256": "40534607710a51b8c577bf7f468216f005bd1245e167b8399d30369158da1e41",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "witness_coverage": "inapplicable",
+      "justification": "OneSmallMatrixGroupDecidesWordCellularAutomata.part6_example_three proves the three sums, fullness, both numerical values, and that equality with tau fails for some r >= 1. As the exponent sum is 3, this shows that the assumption on 9 cannot be left out. It takes no published theorem as a premise."
+    },
+    {
+      "id": "C10",
+      "informal_statement": "For p = n = 2 and W = y_0^(-1) y_1 one has T_W(2,2) = tau_2(2,2) = 3, but T_W(3,2) = 3 < 4 = tau_2(3,2). So for p = 2 the value r_0 = 3 in part 3 cannot be replaced by 2.",
+      "lean_theorem": "OneSmallMatrixGroupDecidesWordCellularAutomata.part6_example_two",
+      "lean_statement_sha256": "2479a4eadd37bac9d19923fbbc4eaf32d541c1f8b45e5187de407dff8020f187",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "witness_coverage": "inapplicable",
+      "justification": "OneSmallMatrixGroupDecidesWordCellularAutomata.part6_example_two proves the values at r = 2 and r = 3 for both the extinction time and tau, that 2 divides the exponent sum, and that equality with tau fails for some r >= 1. So equality at r = 2 does not suffice for p = 2. It takes no published theorem as a premise."
+    },
+    {
+      "id": "C11",
+      "informal_statement": "Let a and b be nonzero integers and let W be the word y_0^a y_1^b [...] So F_W(x)_i = x_i^a x_(i+1)^b. Let p be odd and let p divide a+b; if n = 3, let 9 divide a+b. Then T_W(r,n) = tau_p(r,n) for every integer r >= 1 if and only if p does not divide a. Let p = 2 and let a+b be even. Then T_W(r,n) = tau_2(r,n) for every integer r >= 1 if and only if a and b are odd and a+b leaves the remainder 2 on division by 4.",
+      "lean_theorem": "OneSmallMatrixGroupDecidesWordCellularAutomata.corollary_two_site_power_rules",
+      "lean_statement_sha256": "000fbc6ba0721cbe17bb8e823eeed767be23e3ee1f432154f28f92143c8c013d",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "OneSmallMatrixGroupDecidesWordCellularAutomata.Sanity.corollary_two_site_power_rules_nonvacuous",
+      "justification": "OneSmallMatrixGroupDecidesWordCellularAutomata.corollary_two_site_power_rules proves the formula for the rule over every group and both equivalences, for all nonzero integers a and b. Since p is prime, p^k = 3 is the condition n = 3 of the source. It takes no published theorem as a premise."
+    },
+    {
+      "id": "C12",
+      "informal_statement": "In particular, for every r >= 1, the rule x_i x_(i+1) for p = 2 and the rule x_i^(-1) x_(i+1) for odd p have extinction time exactly min{ integer t >= 0 : D_m(t+e) > r }.",
+      "lean_theorem": "OneSmallMatrixGroupDecidesWordCellularAutomata.corollary_basic_rules",
+      "lean_statement_sha256": "57e5d6b87ea4f58bad7c6af3ba51840319841194d041444aba0bf1c3bd61d9e8",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "OneSmallMatrixGroupDecidesWordCellularAutomata.Sanity.corollary_basic_rules_nonvacuous",
+      "justification": "OneSmallMatrixGroupDecidesWordCellularAutomata.corollary_basic_rules gives equality with OneSmallMatrixGroupDecidesWordCellularAutomata.tau for every r >= 1 for the two words of the source, and OneSmallMatrixGroupDecidesWordCellularAutomata.tau is the stated minimum by OneSmallMatrixGroupDecidesWordCellularAutomata.recurrence_well_defined. There is no exception at p = n = 3. It takes no published theorem as a premise."
+    },
+    {
+      "id": "C13",
+      "informal_statement": "Put upper triangular matrices mod p with 1s on the diagonal on a ring of p^k sites, and update every site by one fixed product of nearby entries and their inverses. We find which rules erase every start, and give one sharp time bound valid for all of them. Barring one case at p = 3, a rule meets this bound for every matrix size exactly when it does so for 3x3 matrices (p odd) or 4x4 matrices (p = 2); the other rules that die out are eventually faster by a constant factor.",
+      "lean_theorem": "OneSmallMatrixGroupDecidesWordCellularAutomata.word_automata_extinction_law",
+      "lean_statement_sha256": "21173499a193487187efae5c7a1287d1ee74847d6c769efb06bfd6bb86dcdd98",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "OneSmallMatrixGroupDecidesWordCellularAutomata.Sanity.word_automata_extinction_law_nonvacuous",
+      "justification": "OneSmallMatrixGroupDecidesWordCellularAutomata.word_automata_extinction_law covers every prime p, k >= 1 and word: extinction exactly when p divides s(W), the bound tau for every r >= 1, the equivalence of equality at every size with equality at the one small size and with fullness, and the gap in the rate. The bound is sharp because full words attain it, and y_0 y_1 for p = 2 and y_0^(-1) y_1 for odd p are full, as OneSmallMatrixGroupDecidesWordCellularAutomata.corollary_basic_rules shows. Compared with such a word, the strict upper limit gives a constant factor for all large r. The case barred at p = 3 is p = n = 3 with 3 but not 9 dividing s(W). There Lean gives the bound, but neither the equivalence nor the gap, and the text of the claim is read with that case barred for both. It takes no published theorem as a premise."
+    },
+    {
+      "id": "H1",
+      "informal_statement": "For all natural numbers p and r, the (r+1)-by-(r+1) identity matrix over Z/pZ is unitriangular.",
+      "lean_theorem": "OneSmallMatrixGroupDecidesWordCellularAutomata.isUnitriangular_one",
+      "lean_statement_sha256": "cbdcf65d66d5a69fe0bd72f583d04a3727153b3f1e1167cf367ad765b4b55d9b",
+      "fidelity": "exact",
+      "counts_as_lean": false,
+      "is_main": false,
+      "witness_coverage": "inapplicable",
+      "justification": "OneSmallMatrixGroupDecidesWordCellularAutomata.isUnitriangular_one states this for all natural p and r, with no hypothesis, about the unit of the group of invertible matrices, which is the identity matrix. p need not be prime. It is a helper lemma of the definitions, which the source lists apart from its claims, so it is not counted as a Lean claim. It takes no published theorem as a premise."
+    },
+    {
+      "id": "H2",
+      "informal_statement": "For all natural numbers p and r, the product of two unitriangular (r+1)-by-(r+1) matrices over Z/pZ is unitriangular.",
+      "lean_theorem": "OneSmallMatrixGroupDecidesWordCellularAutomata.isUnitriangular_mul",
+      "lean_statement_sha256": "28491fd6f258cb43b8677609f2dd3aec77fc722eac59e068e90324e1a8e1e065",
+      "fidelity": "exact",
+      "counts_as_lean": false,
+      "is_main": false,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "OneSmallMatrixGroupDecidesWordCellularAutomata.Sanity.isUnitriangular_mul_nonvacuous",
+      "justification": "OneSmallMatrixGroupDecidesWordCellularAutomata.isUnitriangular_mul states this for all natural p and r and any two invertible matrices that are both unitriangular. p need not be prime. It is a helper lemma of the definitions, which the source lists apart from its claims, so it is not counted as a Lean claim. It takes no published theorem as a premise."
+    },
+    {
+      "id": "H3",
+      "informal_statement": "For all natural numbers p and r, the inverse of a unitriangular (r+1)-by-(r+1) matrix over Z/pZ is unitriangular.",
+      "lean_theorem": "OneSmallMatrixGroupDecidesWordCellularAutomata.isUnitriangular_inv",
+      "lean_statement_sha256": "fc08ae2c313c0ad98a222409bfc7dc72a8241027c8389b69f565c6445a5fd7b5",
+      "fidelity": "exact",
+      "counts_as_lean": false,
+      "is_main": false,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "OneSmallMatrixGroupDecidesWordCellularAutomata.Sanity.isUnitriangular_inv_nonvacuous",
+      "justification": "OneSmallMatrixGroupDecidesWordCellularAutomata.isUnitriangular_inv states this for all natural p and r and any invertible matrix that is unitriangular. The inverse is the one in the group of units, so it is the true inverse matrix. p need not be prime. It is a helper lemma of the definitions, which the source lists apart from its claims, so it is not counted as a Lean claim. It takes no published theorem as a premise."
+    },
+    {
+      "id": "H4",
+      "informal_statement": "Let m, u and i be natural numbers with u >= m and 1 <= i <= floor((m-1)/2). Then u - i < u.",
+      "lean_theorem": "OneSmallMatrixGroupDecidesWordCellularAutomata.sub_index_lt",
+      "lean_statement_sha256": "f6886385816089271ad7bc7a567024d2e0404013b42ed3fd330a2086c56abf2b",
+      "fidelity": "exact",
+      "counts_as_lean": false,
+      "is_main": false,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "OneSmallMatrixGroupDecidesWordCellularAutomata.Sanity.sub_index_lt_nonvacuous",
+      "justification": "OneSmallMatrixGroupDecidesWordCellularAutomata.sub_index_lt has the two hypotheses of the source, u >= m written as \"not u < m\", and the same conclusion. The natural quotient is the floor of the source. An index i exists only for m >= 3, and then i < m <= u, so no subtraction truncates. It is a helper lemma of the definitions, which the source lists apart from its claims, so it is not counted as a Lean claim. It takes no published theorem as a premise."
+    },
+    {
+      "id": "H5",
+      "informal_statement": "Let m, u and i be natural numbers with u >= m and 1 <= i <= floor((m-1)/2). Then u - m + i < u.",
+      "lean_theorem": "OneSmallMatrixGroupDecidesWordCellularAutomata.sub_add_index_lt",
+      "lean_statement_sha256": "9d489f61ecdf155ee721a6ac3b67706988556b56ca127448bb9b0a2d28db1dfb",
+      "fidelity": "exact",
+      "counts_as_lean": false,
+      "is_main": false,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "OneSmallMatrixGroupDecidesWordCellularAutomata.Sanity.sub_add_index_lt_nonvacuous",
+      "justification": "OneSmallMatrixGroupDecidesWordCellularAutomata.sub_add_index_lt has the two hypotheses of the source, u >= m written as \"not u < m\", and the same conclusion. The natural quotient is the floor of the source. As u >= m, the difference u - m is a true difference. It is a helper lemma of the definitions, which the source lists apart from its claims, so it is not counted as a Lean claim. It takes no published theorem as a premise."
+    }
+  ],
+  "footgun_signoffs": [
+    {
+      "declaration": "OneSmallMatrixGroupDecidesWordCellularAutomata.IsFull",
+      "kind": "modulo_operator",
+      "justification": "The remainder is taken in the integers by the positive number 4, where Lean returns a value from 0 to 3. So \"= 2\" is the stated remainder for negative exponent sums too."
+    },
+    {
+      "declaration": "OneSmallMatrixGroupDecidesWordCellularAutomata.corollary_two_site_power_rules",
+      "kind": "modulo_operator",
+      "justification": "The remainder of a + b by 4 is the nonnegative integer remainder, also for negative a + b, as in the source."
+    },
+    {
+      "declaration": "OneSmallMatrixGroupDecidesWordCellularAutomata.extinctionTime",
+      "kind": "junk_value_api",
+      "justification": "The infimum is taken in the extended naturals. With no erasing time it is the top element, which is the intended value infinity."
+    },
+    {
+      "declaration": "OneSmallMatrixGroupDecidesWordCellularAutomata.growthRoot",
+      "kind": "division_operator",
+      "justification": "The exponent (m + 1)/2 is a quotient of natural numbers. OneSmallMatrixGroupDecidesWordCellularAutomata.recurrence_well_defined proves that m = OneSmallMatrixGroupDecidesWordCellularAutomata.oddSpan p (p^k) is odd for p prime and k >= 1, so the quotient is exact there. For even m the definition rounds down."
+    },
+    {
+      "declaration": "OneSmallMatrixGroupDecidesWordCellularAutomata.growthRoot",
+      "kind": "junk_value_api",
+      "justification": "The real infimum of an empty set would be 0. OneSmallMatrixGroupDecidesWordCellularAutomata.recurrence_well_defined proves for the spans in the claims that the value exceeds 1, solves the equation and is the only solution above 1."
+    },
+    {
+      "declaration": "OneSmallMatrixGroupDecidesWordCellularAutomata.isUnitriangular_inv",
+      "kind": "division_operator",
+      "justification": "The inverse is taken in the group of units of the matrix ring, so it is a true inverse and has no default value."
+    },
+    {
+      "declaration": "OneSmallMatrixGroupDecidesWordCellularAutomata.minPlus",
+      "kind": "division_operator",
+      "justification": "The bound (m - 1)/2 is a quotient of natural numbers. It is exact for odd m, and OneSmallMatrixGroupDecidesWordCellularAutomata.recurrence_well_defined proves that the spans in the claims are odd."
+    },
+    {
+      "declaration": "OneSmallMatrixGroupDecidesWordCellularAutomata.minPlus",
+      "kind": "junk_value_api",
+      "justification": "The infimum of an empty set of natural numbers would be 0. This happens only for m <= 2 and u >= m. OneSmallMatrixGroupDecidesWordCellularAutomata.recurrence_well_defined proves m >= 3 for the spans in the claims and that the minimum is attained."
+    },
+    {
+      "declaration": "OneSmallMatrixGroupDecidesWordCellularAutomata.minPlus",
+      "kind": "nat_truncating_sub",
+      "justification": "In the branch u >= m the index satisfies 1 <= i <= (m - 1)/2, so i < m <= u and neither u - i nor u - m truncates. An index exists only when m >= 3, so m - 1 is a true difference whenever it matters."
+    },
+    {
+      "declaration": "OneSmallMatrixGroupDecidesWordCellularAutomata.minPlus.eq_def",
+      "kind": "division_operator",
+      "justification": "This is the generated unfolding equation of OneSmallMatrixGroupDecidesWordCellularAutomata.minPlus, with the same quotient (m - 1)/2. It is exact for odd m, which OneSmallMatrixGroupDecidesWordCellularAutomata.recurrence_well_defined proves for the spans in the claims."
+    },
+    {
+      "declaration": "OneSmallMatrixGroupDecidesWordCellularAutomata.minPlus.eq_def",
+      "kind": "junk_value_api",
+      "justification": "The generated unfolding equation repeats the infimum of OneSmallMatrixGroupDecidesWordCellularAutomata.minPlus. OneSmallMatrixGroupDecidesWordCellularAutomata.recurrence_well_defined proves that this infimum is an attained minimum for the spans in the claims."
+    },
+    {
+      "declaration": "OneSmallMatrixGroupDecidesWordCellularAutomata.minPlus.eq_def",
+      "kind": "nat_truncating_sub",
+      "justification": "The generated unfolding equation repeats the differences of OneSmallMatrixGroupDecidesWordCellularAutomata.minPlus. They stand under u >= m and i <= (m - 1)/2, so they do not truncate."
+    },
+    {
+      "declaration": "OneSmallMatrixGroupDecidesWordCellularAutomata.pairSum",
+      "kind": "nat_truncating_sub",
+      "justification": "The offsets are cast to the integers before they are subtracted, so the difference is an integer difference and can be negative."
+    },
+    {
+      "declaration": "OneSmallMatrixGroupDecidesWordCellularAutomata.part2_finite_p_groups",
+      "kind": "nat_truncating_sub",
+      "justification": "The subtraction g - 1 takes place in the group algebra, not in the natural numbers."
+    },
+    {
+      "declaration": "OneSmallMatrixGroupDecidesWordCellularAutomata.part4_rate_gap",
+      "kind": "division_operator",
+      "justification": "Both quotients are real. The divisor log r is 0 only for r = 0 and r = 1, which do not affect a limit at infinity. The logarithm of OneSmallMatrixGroupDecidesWordCellularAutomata.growthRoot is positive because OneSmallMatrixGroupDecidesWordCellularAutomata.recurrence_well_defined proves that the root exceeds 1."
+    },
+    {
+      "declaration": "OneSmallMatrixGroupDecidesWordCellularAutomata.part4_rate_gap",
+      "kind": "junk_value_api",
+      "justification": "Lean sets log 0 = 0, which concerns only the term r = 0 and no limit at infinity. The other argument, OneSmallMatrixGroupDecidesWordCellularAutomata.growthRoot of the span, exceeds 1 by OneSmallMatrixGroupDecidesWordCellularAutomata.recurrence_well_defined."
+    },
+    {
+      "declaration": "OneSmallMatrixGroupDecidesWordCellularAutomata.part5_four_divides",
+      "kind": "division_operator",
+      "justification": "The quotient 2^k/2 is taken in the real numbers and is the stated n/2."
+    },
+    {
+      "declaration": "OneSmallMatrixGroupDecidesWordCellularAutomata.part5_four_divides",
+      "kind": "junk_value_api",
+      "justification": "The theorem assumes r >= 1 and the base is 2, so the logarithm to base 2 is the usual one and is not negative."
+    },
+    {
+      "declaration": "OneSmallMatrixGroupDecidesWordCellularAutomata.recurrence_well_defined",
+      "kind": "division_operator",
+      "justification": "The two natural quotients (m - 1)/2 and (m + 1)/2 are exact because the first clause of the same theorem proves that m is odd."
+    },
+    {
+      "declaration": "OneSmallMatrixGroupDecidesWordCellularAutomata.recurrence_well_defined",
+      "kind": "nat_truncating_sub",
+      "justification": "The differences u - i and u - m stand under u >= m and i <= (m - 1)/2 < m, and m >= 3 is the second clause, so nothing truncates."
+    },
+    {
+      "declaration": "OneSmallMatrixGroupDecidesWordCellularAutomata.sub_add_index_lt",
+      "kind": "division_operator",
+      "justification": "The hypothesis i <= (m - 1)/2 uses the natural quotient. The lemma is a termination bound and is stated and proved for that rounded quotient."
+    },
+    {
+      "declaration": "OneSmallMatrixGroupDecidesWordCellularAutomata.sub_add_index_lt",
+      "kind": "nat_truncating_sub",
+      "justification": "The hypothesis u >= m makes u - m a true difference, and 1 <= i <= (m - 1)/2 forces m >= 3, so m - 1 does not truncate."
+    },
+    {
+      "declaration": "OneSmallMatrixGroupDecidesWordCellularAutomata.sub_index_lt",
+      "kind": "division_operator",
+      "justification": "The hypothesis i <= (m - 1)/2 uses the natural quotient. The lemma is a termination bound and is stated and proved for that rounded quotient."
+    },
+    {
+      "declaration": "OneSmallMatrixGroupDecidesWordCellularAutomata.sub_index_lt",
+      "kind": "nat_truncating_sub",
+      "justification": "The hypotheses give i < m <= u, so u - i is a true difference, and an index i >= 1 exists only when m >= 3."
+    },
+    {
+      "declaration": "OneSmallMatrixGroupDecidesWordCellularAutomata.tau",
+      "kind": "junk_value_api",
+      "justification": "The infimum of an empty set of natural numbers would be 0. OneSmallMatrixGroupDecidesWordCellularAutomata.recurrence_well_defined proves for p prime and k >= 1 that the set is nonempty for every r and that the value is its least element."
+    },
+    {
+      "declaration": "OneSmallMatrixGroupDecidesWordCellularAutomata.word_automata_extinction_law",
+      "kind": "division_operator",
+      "justification": "All quotients are real: p^k/2, the quotient by log r, where r = 0 and r = 1 do not affect the limit, and the reciprocal of the logarithm of OneSmallMatrixGroupDecidesWordCellularAutomata.growthRoot, which exceeds 1 by OneSmallMatrixGroupDecidesWordCellularAutomata.recurrence_well_defined."
+    },
+    {
+      "declaration": "OneSmallMatrixGroupDecidesWordCellularAutomata.word_automata_extinction_law",
+      "kind": "junk_value_api",
+      "justification": "The logarithm to base 2 is applied to r >= 1. The value log 0 = 0 concerns one term of a sequence whose limit is taken, and OneSmallMatrixGroupDecidesWordCellularAutomata.growthRoot of the span exceeds 1 by OneSmallMatrixGroupDecidesWordCellularAutomata.recurrence_well_defined."
+    },
+    {
+      "declaration": "OneSmallMatrixGroupDecidesWordCellularAutomata.word_automata_extinction_law",
+      "kind": "nat_truncating_sub",
+      "justification": "The subtraction g - 1 takes place in the group algebra, not in the natural numbers."
+    }
+  ],
+  "domain_model_checks": [
+    {
+      "decl": "OneSmallMatrixGroupDecidesWordCellularAutomata.IsUnitriangular",
+      "discipline": "tcs",
+      "canonical_reference": "Derek J. S. Robinson, A Course in the Theory of Groups (Springer, Graduate Texts in Mathematics 80), for the unitriangular matrix groups; the Setting of our statement, first paragraph",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "For an invertible (r+1)-by-(r+1) matrix over ZMod p: every entry below the diagonal is 0 and every diagonal entry is 1. The definition assumes nothing about p or r, so p need not be prime and r may be 0."
+    },
+    {
+      "decl": "OneSmallMatrixGroupDecidesWordCellularAutomata.growthRoot",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work: the Setting of our statement, paragraph \"The recurrence\"",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The infimum of the real x > 1 with x^((m + 1)/2) = x + 1, where the exponent is rounded down. The definition assumes nothing about m, and an empty set would give 0. OneSmallMatrixGroupDecidesWordCellularAutomata.recurrence_well_defined proves that there is exactly one such x for m = OneSmallMatrixGroupDecidesWordCellularAutomata.oddSpan p (p^k) with p prime and k >= 1."
+    },
+    {
+      "decl": "OneSmallMatrixGroupDecidesWordCellularAutomata.tau",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work: the Setting of our statement, paragraph \"The recurrence\"",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The infimum of the natural numbers t for which OneSmallMatrixGroupDecidesWordCellularAutomata.minPlus, with span OneSmallMatrixGroupDecidesWordCellularAutomata.oddSpan p n, at t + OneSmallMatrixGroupDecidesWordCellularAutomata.shift p exceeds r. The definition assumes nothing about p, n or r, and an empty set would give 0. OneSmallMatrixGroupDecidesWordCellularAutomata.recurrence_well_defined proves for n = p^k with p prime and k >= 1 that the set is nonempty and that this is its least element."
+    },
+    {
+      "decl": "OneSmallMatrixGroupDecidesWordCellularAutomata.shift",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work: the Setting of our statement, paragraph \"The recurrence\"",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The number 1 if p = 2 and 0 for every other natural number p. The definition does not assume that p is prime."
+    },
+    {
+      "decl": "OneSmallMatrixGroupDecidesWordCellularAutomata.oddSpan",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work: the Setting of our statement, paragraph \"The recurrence\"",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The sum of n and OneSmallMatrixGroupDecidesWordCellularAutomata.shift p. The definition assumes nothing about p or n, so the value can be even. OneSmallMatrixGroupDecidesWordCellularAutomata.recurrence_well_defined proves that it is odd and at least 3 when n = p^k with p prime and k >= 1."
+    },
+    {
+      "decl": "OneSmallMatrixGroupDecidesWordCellularAutomata.minPlus",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work: the Setting of our statement, paragraph \"The recurrence\"",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The value is 1 for u < m. For u >= m it is the infimum of the values at u - i plus the values at u - m + i, over natural i with 1 <= i <= (m - 1)/2, rounded down. The definition assumes nothing about m. For m <= 2 there is no such i, and the value for u >= m is then 0. OneSmallMatrixGroupDecidesWordCellularAutomata.recurrence_well_defined proves m >= 3, m odd and an attained minimum for m = OneSmallMatrixGroupDecidesWordCellularAutomata.oddSpan p (p^k) with p prime and k >= 1."
+    },
+    {
+      "decl": "OneSmallMatrixGroupDecidesWordCellularAutomata.extinctionTime",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work: the Setting of our statement, paragraph \"Words and rules\"",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The infimum, in the extended natural numbers, of the times t at which the rule of W on n sites erases every configuration over the unitriangular (r+1)-by-(r+1) matrices over ZMod p. It is infinity if there is no such time. The definition assumes nothing about p, n or r."
+    },
+    {
+      "decl": "OneSmallMatrixGroupDecidesWordCellularAutomata.unitriangularGroup",
+      "discipline": "tcs",
+      "canonical_reference": "Derek J. S. Robinson, A Course in the Theory of Groups (Springer, Graduate Texts in Mathematics 80), for the unitriangular matrix groups; the Setting of our statement, first paragraph",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The subgroup of all unitriangular matrices in the unit group of the (r+1)-by-(r+1) matrices over ZMod p. The definition assumes nothing about p or r; for r = 0 it is the trivial group of 1-by-1 matrices."
+    },
+    {
+      "decl": "OneSmallMatrixGroupDecidesWordCellularAutomata.ErasesAt",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work: the Setting of our statement, paragraph \"Words and rules\"",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Says that exactly t iterations of the rule send every configuration with entries in the group G to the all-identity configuration. The definition assumes nothing about n, the word, G beyond being a group, or t."
+    },
+    {
+      "decl": "OneSmallMatrixGroupDecidesWordCellularAutomata.wordMap",
+      "discipline": "tcs",
+      "canonical_reference": "Pivato, Multiplicative Cellular Automata on Nilpotent Groups: Structure, Entropy, and Asymptotics (2001, arXiv:math/0108084), for automata given by words over groups on Z^D; the form on a ring of n sites is stated in the Setting of our statement, paragraph \"Words and rules\"",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "For any group and any natural number n, the new entry at site i is the product, in the order of the word, of the entries at i plus the offset, each raised to its sign. Sites lie in ZMod n and all are updated at once. The empty word gives the identity at every site. The definition assumes nothing about n; for n = 0 the sites are the integers."
+    },
+    {
+      "decl": "OneSmallMatrixGroupDecidesWordCellularAutomata.Word",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work: the Setting of our statement, paragraph \"Words and rules\"",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "A list of pairs of a natural number (the offset) and a unit of the integers (the sign 1 or -1). The list may be empty and need not be reduced."
+    },
+    {
+      "decl": "OneSmallMatrixGroupDecidesWordCellularAutomata.exponentSum",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work: the Setting of our statement, paragraph \"Three integers attached to W\"",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The integer sum of the signs of all letters of the word. It is 0 for the empty word."
+    },
+    {
+      "decl": "OneSmallMatrixGroupDecidesWordCellularAutomata.augmentationIdeal",
+      "discipline": "tcs",
+      "canonical_reference": "Donald S. Passman, The Algebraic Structure of Group Rings (Wiley-Interscience, 1977); our statement gives it in Part 2 of the Theorem",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The kernel of the map from the group algebra over ZMod p to ZMod p that sends every group element to 1, as a subspace over ZMod p. These are the elements whose coefficients have sum 0. The definition assumes nothing about p, and the group may be infinite."
+    },
+    {
+      "decl": "OneSmallMatrixGroupDecidesWordCellularAutomata.IsFull",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work: the Setting of our statement, paragraph \"Full words\"",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Either p is odd, p divides the exponent sum and p does not divide the product of the index sum and the pair sum, or p = 2, the exponent sum leaves the remainder 2 on division by 4 and the index sum is odd. The definition does not assume that p is prime."
+    },
+    {
+      "decl": "OneSmallMatrixGroupDecidesWordCellularAutomata.pairSum",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work: the Setting of our statement, paragraph \"Three integers attached to W\"",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The integer sum, over all pairs of positions h < h', of the product of the two signs and the offset at h' minus the offset at h. The difference is taken in the integers and may be negative."
+    },
+    {
+      "decl": "OneSmallMatrixGroupDecidesWordCellularAutomata.indexSum",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work: the Setting of our statement, paragraph \"Three integers attached to W\"",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The integer sum of sign times offset over all letters. The offsets are the natural numbers in the word, not reduced modulo a number of sites. It is 0 for the empty word."
+    },
+    {
+      "decl": "OneSmallMatrixGroupDecidesWordCellularAutomata.powerWord",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work: the Corollary on two-site power rules in our statement",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "For integers a and b: |a| letters of offset 0 followed by |b| letters of offset 1. The sign of a letter is 1 if its integer is positive and -1 otherwise. The definition allows a = 0 or b = 0, which contributes no letters."
+    }
+  ]
+}

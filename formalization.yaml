@@ -1,0 +1,249 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Slowest word automata on unitriangular groups"
+  description: "For a prime p and n = p^k with k >= 1, put upper triangular matrices mod p, at least 2x2 and with 1s on the diagonal, on a ring of n sites. Update every site by one fixed product of nearby entries and their inverses. If p does not divide the exponent sum s of the rule, some start is never erased. If p divides s, every start is erased, within one min-plus time bound for all these rules. Suppose also that 9 divides s if p = n = 3. Then equality for all sizes is equivalent to equality for 3x3 matrices (p odd) or 4x4 matrices (p = 2). Three integers from the word decide this. Under the same assumptions, a rule missing the bound at any size is eventually faster by a constant factor. For p = n = 2 and the rule x_i x_(i+1), the bound follows from Berstel, Crochemore and Pin (1989). Lean proves all 13 compared statements. Generated and checked by AI systems. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/slowest-word-automata-on-unitriangular-groups"
+  authors:
+    - "Tyler B. Hughes"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tyler B. Hughes"
+
+classification:
+  arxiv: ["math.DS", "math.GR", "nlin.CG"]
+  msc2020: ["37B15", "68Q80", "20D15"]
+
+sources:
+  - title: "Slowest word automata on unitriangular groups"
+    authors:
+      - "Tyler B. Hughes"
+    id: "https://doi.org/10.5281/zenodo.25857243"
+    type: paper
+    location: "https://doi.org/10.5281/zenodo.25857243"
+    relationship: formalizes
+    author_endorsement: participated
+    note: "The companion paper of this package. The statement and the written proof that Lean formalizes are in sources/target.md and sources/proof.md. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/slowest-word-automata-on-unitriangular-groups."
+  - title: "Topologie p-adique sur les mots"
+    authors:
+      - "Jean-Éric Pin"
+    id: "https://doi.org/10.5802/jtnb.93"
+    type: paper
+    location: "Journal de Théorie des Nombres de Bordeaux 5 (1993), 263-281, Théorème 6.1, p. 279"
+    relationship: independently-proves
+    author_endorsement: not-contacted
+    note: "Théorème 6.1, which Pin credits to Berstel, Crochemore and Pin, has the Fibonacci bound for subword counts of Thue-Morse prefixes modulo 2. For p = 2, n = 2 and the word y_0 y_1 it gives the upper bound in part2_universal_bound and part2_finite_p_groups, and with it the finiteness in part1_extinction and one direction of corollary_basic_rules. The Lean proof is independent and covers all words and all n = p^k."
+  - title: "Thue-Morse sequence and p-adic topology for the free monoid"
+    authors:
+      - "Jean Berstel"
+      - "Maxime Crochemore"
+      - "Jean-Éric Pin"
+    id: "https://doi.org/10.1016/0012-365X(89)90302-6"
+    type: paper
+    location: "Discrete Mathematics 76 (1989), 89-94"
+    relationship: independently-proves
+    author_endorsement: not-contacted
+    note: "The origin of the bound for p = 2, n = 2 and the word y_0 y_1 in part2_universal_bound and part2_finite_p_groups, as quoted in Jean-Éric Pin, Topologie p-adique sur les mots, Théorème 6.1, p. 279. The original article was not read. Whether it also shows that the bound is sharp is not known to us."
+  - title: "Profinite Methods in Automata Theory"
+    authors:
+      - "Jean-Éric Pin"
+    id: "https://doi.org/10.4230/LIPIcs.STACS.2009.1856"
+    type: paper
+    location: "STACS 2009, Theorem 6.8"
+    relationship: independently-proves
+    author_endorsement: not-contacted
+    note: "Theorem 6.8 states the p-adic convergence of a sequence of Thue-Morse prefixes, and the text after it gives explicit lengths, for p = 2 in terms of Fibonacci numbers. For p = 2 these lengths are powers of 2, so the convergence gives the finiteness in part1_extinction for p = 2, n = 2 and the word y_0 y_1. The theorem itself states no bound on the time. The Lean proof is independent."
+  - title: "Reduction of behavior of additive cellular automata on groups"
+    authors:
+      - "Valeriy Bulitko"
+    id: "https://arxiv.org/abs/1004.4361"
+    type: paper
+    location: "arXiv:1004.4361v1, Theorem 1 and Corollary 2"
+    relationship: independently-proves
+    author_endorsement: not-contacted
+    note: "Theorem 1 computes the p-th power of an additive rule with values in F_p on an abelian p-normal group of sites (which includes every finite group Z/p^k Z), and Corollary 2 gives extinction in at most n = p^k steps on a finite commutative group of order p^k when the rule coefficients sum to zero in F_p. For a word W this condition means that p divides s(W). On the sites Z/p^k Z with k >= 1 this is the abelian case r = 1 of part2_universal_bound, where tau_p(1,n) = n. The Lean proof is independent."
+  - title: "Extinction dynamics in cellular automata: extensions of additive systems and nonlinear constructions"
+    authors:
+      - "Kazushige Endo"
+    id: "https://doi.org/10.14495/jsiaml.18.29"
+    type: paper
+    location: "JSIAM Letters 18 (2026), 29-32, Section 2.1"
+    relationship: independently-proves
+    author_endorsement: not-contacted
+    note: "Section 2.1 shows that the sum of p consecutive entries modulo p on p^i sites reaches zero in at most p^i steps. For i >= 1 this is the abelian case r = 1 of part2_universal_bound, where tau_p(1, p^i) = p^i, for one rule: up to reversing the ring, that of the word y_0 y_1 ... y_(p-1). It also gives the finiteness in part1_extinction for this rule and r = 1. The Lean proof is independent. The article also treats further additive rules, and nonlinear ones conjugate to additive ones."
+  - title: "Existence of Cycles in Ducci's Four-Number Games with Modular Multiplication"
+    authors:
+      - "Tasha Fellman"
+      - "Dominic Klyve"
+    id: "https://doi.org/10.5281/zenodo.10160456"
+    type: paper
+    location: "Integers 23 (2023), A86, Corollary 2 and Section 6"
+    relationship: independently-proves
+    author_endorsement: not-contacted
+    note: "Cycles of the map (a, b, c, d) to (ab, bc, cd, da) modulo n. For p = 2, n = 4 and r = 1 the rule of the word y_0 y_1 has this form. Corollary 2 and the text after Theorem 12 state for an abelian group of exponent 2^e that every start reaches the identity after at most 1 + 3e steps. For the group of order 2 these are 4 steps, which is part2_universal_bound for p = 2, n = 4, r = 1 and the word y_0 y_1, where tau_2(1,4) = 4. The Lean proof is independent."
+  - title: "Predicting Non-linear Cellular Automata Quickly by Decomposing Them into Linear Ones"
+    authors:
+      - "Cristopher Moore"
+    id: "https://arxiv.org/abs/patt-sol/9701008"
+    type: paper
+    location: "arXiv:patt-sol/9701008v1"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "The arXiv record lists Cristopher Moore alone. The title page of v1 credits Cristopher Moore and Timofey Pnin. The paper studies the circuit complexity of predicting word automata over finite groups on infinite lattices. It gives no extinction times."
+  - title: "Multiplicative Cellular Automata on Nilpotent Groups: Structure, Entropy, and Asymptotics"
+    authors:
+      - "Marcus Pivato"
+    id: "https://arxiv.org/abs/math/0108084"
+    type: paper
+    location: "arXiv:math/0108084v3"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Entropy and convergence to Haar measure for automata given by words over finite nilpotent groups. It has no finite rings of sites and no extinction times."
+  - title: "The period of Ducci cycles on Z_{2^l} for tuples of length 2^k"
+    authors:
+      - "Mark L. Lewis"
+      - "Shannon M. Tefft"
+    id: "https://arxiv.org/abs/2401.17502"
+    type: paper
+    location: "arXiv:2401.17502v2, Theorem 2"
+    relationship: independently-proves
+    author_endorsement: not-contacted
+    note: "For k, l >= 1, Theorem 2 gives the exact longest time (l + 1) 2^(k - 1) until the rule x_i + x_(i+1) over Z/2^l on 2^k sites reaches zero. This is the rule of y_0 y_1 on configurations of powers of one matrix of order 2^l. For l = 1 the time is 2^k = tau_2(1, 2^k), which is the case p = 2, r = 1 of corollary_basic_rules, and with it part2_universal_bound and the finiteness in part1_extinction for this rule and r = 1. For every l >= 1 it gives the case of part2_finite_p_groups in which p = 2, G is cyclic of order 2^l and the word is y_0 y_1. The Lean proof is independent."
+  - title: "Functorial analysis of group-alphabet cellular automata"
+    authors:
+      - "Nathan Dion Larivière"
+      - "François Huard"
+    id: "https://arxiv.org/abs/2610.41013"
+    type: paper
+    location: "arXiv:2610.41013v1, Definition 1"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Definition 1 has the same word rules on a ring over any group. The paper studies their state transition graphs and has no extinction times."
+  - title: "Algebraic properties of cellular automata"
+    authors:
+      - "Olivier Martin"
+      - "Andrew M. Odlyzko"
+      - "Stephen Wolfram"
+    id: "https://doi.org/10.1007/BF01223745"
+    type: paper
+    location: "Communications in Mathematical Physics 93 (1984), 219-258, Lemma 3.5"
+    relationship: independently-proves
+    author_endorsement: not-contacted
+    note: "Additive cellular automata on finite rings of sites. Lemma 3.5 shows that on 2^j sites every start reaches zero under the rule that adds the two nearest neighbours modulo 2. For j >= 1 and n = 2^j this is the finiteness in part1_extinction for p = 2, r = 1 and the word y_1 y_(n-1). The Lean proof is independent."
+  - title: "Ducci sequences over abelian groups"
+    authors:
+      - "Florian Breuer"
+    id: "https://doi.org/10.1080/00927879908826804"
+    type: paper
+    location: "Communications in Algebra 27 (1999), 5999-6013"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Ducci sequences over abelian groups. Only the bibliographic record was read."
+  - title: "Ducci sequences and cyclotomic fields"
+    authors:
+      - "Florian Breuer"
+    id: "https://doi.org/10.1080/10236190802566509"
+    type: paper
+    location: "Journal of Difference Equations and Applications 16 (2010), 847-862"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Ducci sequences over abelian groups, those that vanish and the periods of the others. Read only in the abstract."
+  - title: "The maximum transient of modular Ducci sum sequences"
+    authors:
+      - "Surya Uthkarsha"
+    id: "https://doi.org/10.5281/zenodo.25055054"
+    type: paper
+    location: "Zenodo (2026), Theorem 1"
+    relationship: independently-proves
+    author_endorsement: not-contacted
+    note: "Theorem 1 gives the longest time before the periodic part for x_i + x_(i+1) over Z/m at every even length, an abelian case. Over Z/2 on 2^k sites with k >= 1 the periodic part is zero and the time is 2^k = tau_2(1, 2^k), which is the case p = 2, r = 1 of corollary_basic_rules. The Lean proof is independent."
+  - title: "Topological entropy of group cellular automata is effectively computable"
+    authors:
+      - "Niccolò Castronuovo"
+      - "Alberto Dennunzio"
+      - "Jarkko Kari"
+      - "Luciano Margara"
+    id: "https://arxiv.org/abs/2611.16746"
+    type: paper
+    location: "arXiv:2611.16746"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Entropy of cellular automata over a finite group whose global map is an endomorphism. Read only in the abstract."
+
+lean:
+  version: "leanprover/lean4:v4.35.0"
+  mathlib_version: "v4.35.0"
+  target: "OneSmallMatrixGroupDecidesWordCellularAutomata"
+  challenge_file: "Challenge.lean"
+  solution_file: "Solution.lean"
+  comparator_config: "comparator.json"
+  verify_file: "OneSmallMatrixGroupDecidesWordCellularAutomata/Verify.lean"
+  sanity_file: "OneSmallMatrixGroupDecidesWordCellularAutomata/Sanity.lean"
+
+verification:
+  status: "verified"
+  compared_theorems: 13
+  exact_claims: 18
+  total_claims: 18
+  claims_counted_in: "OneSmallMatrixGroupDecidesWordCellularAutomata/receipt.json"
+  sorry_count: 0
+  native_decide_count: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  human_refereed: false
+  disclosure: "Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+
+related_formalizations: []
+
+status:
+  scope: "All 13 compared theorems, without an external hypothesis."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      framework: "Lean 4 and Mathlib"
+      tool_setup: "AI systems wrote the Lean statements and proofs. Lean checks the proofs, and Verify.lean reports the axioms of the declarations it lists."
+      prompting_notes: "The statements were written before the proofs."
+  spend_usd: "not tracked"
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (archived lake build and Verify.lean axiom checks on the implementation library) performed mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are not included in this archive (models: []). No human mathematician has yet refereed the proof."
+
+fidelity:
+  divergences: "None in the 13 compared statements. The quotients in the values of tau are stated with the denominators cleared, the extinction time takes values in the natural numbers with infinity, and the upper limit in Part 4 is taken in the extended reals. Steps where the Lean proof differs from the written one are listed in lean-proof.md."
+
+review:
+  status: unchecked
+  reviewers: []
+  notes: "No human mathematician has yet refereed the proof."
+
+alignment:
+  namespace: "OneSmallMatrixGroupDecidesWordCellularAutomata"
+  theorems:
+    - name: "recurrence_well_defined"
+      informal: "For p prime and n = p^k with k >= 1: the span m is odd and at least 3, D_m(u) = 1 for u < m, for u >= m the minimum in the recurrence is attained, tau_p(r,n) is the least element of its set for every r >= 0, and lambda_m is the one real x > 1 with x^((m+1)/2) = x + 1."
+    - name: "part1_extinction"
+      informal: "For every word W and r >= 1: T_W(r,n) is infinite if p does not divide s(W), and finite if p divides s(W)."
+    - name: "part2_universal_bound"
+      informal: "If p divides s(W), then T_W(r,n) <= tau_p(r,n) for every r >= 1."
+    - name: "part2_finite_p_groups"
+      informal: "If p divides s(W), G is a finite p-group and r >= 1 is such that only the identity g of G has g - 1 in I^(r+1), with I the augmentation ideal of F_p[G], then every configuration in G is erased after any t >= tau_p(r,n) steps."
+    - name: "part3_one_group_decides"
+      informal: "If p divides s(W), and 9 divides s(W) when p = n = 3: equality T_W = tau_p for every r >= 1, equality for r_0 (3 for p = 2, 2 for odd p), and fullness of W are equivalent."
+    - name: "part3_tau_values"
+      informal: "2 tau_p(2,n) + 1 = 3n for odd p, 4 tau_2(3,n) = 7n for p = 2 and n >= 4, and tau_2(3,2) = 4."
+    - name: "part4_rate_gap"
+      informal: "Under the assumptions of Part 3: T_W(r,n)/log r tends to 1/log lambda_m if W is full, and its upper limit is strictly less than 1/log lambda_m if W is not full."
+    - name: "part5_four_divides"
+      informal: "For p = 2, n = 2^k with k >= 1, 4 dividing s(W) and r >= 1: T_W(r,n) is a natural number t with t <= n + (n/2) log_2 r, and t >= (n/2)(floor(log_2 r) + 1) if c(W) is odd."
+    - name: "part6_example_three"
+      informal: "For p = n = 3 and y_0 y_1 y_1: s = 3, c = 2, A = 2, the word is full, T_W(5,3) = 5 and tau_3(5,3) = 6, so equality fails for some r >= 1."
+    - name: "part6_example_two"
+      informal: "For p = n = 2 and y_0^(-1) y_1: 2 divides s, T_W(2,2) = tau_2(2,2) = 3, T_W(3,2) = 3 and tau_2(3,2) = 4, so equality fails for some r >= 1."
+    - name: "corollary_two_site_power_rules"
+      informal: "For nonzero integers a, b the word y_0^a y_1^b gives the rule x_i^a x_(i+1)^b. For odd p dividing a + b, with 9 dividing a + b if n = 3, T_W = tau_p for every r >= 1 if and only if p does not divide a. For p = 2 and a + b even, this holds if and only if a and b are odd and a + b leaves remainder 2 mod 4."
+    - name: "corollary_basic_rules"
+      informal: "For every r >= 1 the rule x_i x_(i+1) for p = 2 and the rule x_i^(-1) x_(i+1) for odd p have extinction time tau_p(r,n)."
+    - name: "word_automata_extinction_law"
+      informal: "Parts 1 to 5 in one statement, without the values of tau in Part 3, for every prime p, every k >= 1 and every word W."

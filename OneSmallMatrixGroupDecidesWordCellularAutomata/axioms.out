@@ -1,0 +1,651 @@
+'OneSmallMatrixGroupDecidesWordCellularAutomata.Fil.T_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.Fil.list_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.Fil.mem_scale' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.Fil.mul_congr' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.Fil.pt_anti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.Fil.scale_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.FreeFam.commutators' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.FreeFam.linearIndependent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.FreeFam.update' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.J_le_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.J_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.J_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.J_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.Sanity.augmentationIdeal_cyclicTwo_sq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.Sanity.corollary_basic_rules_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.Sanity.corollary_two_site_power_rules_applied' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.Sanity.corollary_two_site_power_rules_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.Sanity.cyclicTwo_cutoff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.Sanity.cyclicTwo_mul_self' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.Sanity.eq_one_or_cyclicGen' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.Sanity.eq_one_or_upperElement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.Sanity.erasesAt_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.Sanity.exponentSum_ne' depends on axioms: [propext]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.Sanity.exponentSum_value' depends on axioms: [propext]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.Sanity.extinctionTime_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.Sanity.extinctionTime_ne_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.Sanity.extinctionTime_product' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.Sanity.growthRoot_three' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.Sanity.growthRoot_three_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.Sanity.indexSum_ne' depends on axioms: [propext]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.Sanity.indexSum_value' depends on axioms: [propext]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.Sanity.isFull_three' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.Sanity.isFull_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.Sanity.isPGroup_cyclicTwo' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.Sanity.isUnitriangular_inv_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.Sanity.isUnitriangular_mul_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.Sanity.isUnitriangular_upperUnit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.Sanity.lowerUnit_not_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.Sanity.mem_augmentationIdeal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.Sanity.minPlus_five_nine' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.Sanity.minPlus_small' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.Sanity.minPlus_three_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.Sanity.minPlus_three_step' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.Sanity.minPlus_three_values' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.Sanity.not_erasesAt_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.Sanity.not_erasesAt_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.Sanity.not_isFull_three' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.Sanity.not_isFull_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.Sanity.not_isUnitriangular_lowerUnit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.Sanity.oddSpan_three_ne' does not depend on any axioms
+'OneSmallMatrixGroupDecidesWordCellularAutomata.Sanity.oddSpan_two' does not depend on any axioms
+'OneSmallMatrixGroupDecidesWordCellularAutomata.Sanity.of_sub_one_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.Sanity.one_not_mem_augmentationIdeal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.Sanity.pairSum_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.Sanity.pairSum_reversed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.Sanity.pairSum_value' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.Sanity.part1_extinction_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.Sanity.part2_finite_p_groups_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.Sanity.part2_universal_bound_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.Sanity.part3_one_group_decides_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.Sanity.part3_tau_values_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.Sanity.part4_rate_gap_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.Sanity.part5_four_divides_nonvacuous' depends on axioms: [propext]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.Sanity.powerWord_ne' depends on axioms: [propext]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.Sanity.powerWord_value' depends on axioms: [propext]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.Sanity.recurrence_well_defined_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.Sanity.shift_three_ne' does not depend on any axioms
+'OneSmallMatrixGroupDecidesWordCellularAutomata.Sanity.shift_two' does not depend on any axioms
+'OneSmallMatrixGroupDecidesWordCellularAutomata.Sanity.some_exponents' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.Sanity.some_full_word_nine_divides' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.Sanity.some_word_four_divides' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.Sanity.some_word_not_dividing' depends on axioms: [propext]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.Sanity.sub_add_index_lt_nonvacuous' does not depend on any axioms
+'OneSmallMatrixGroupDecidesWordCellularAutomata.Sanity.sub_index_lt_nonvacuous' does not depend on any axioms
+'OneSmallMatrixGroupDecidesWordCellularAutomata.Sanity.tau_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.Sanity.tau_three_three_five' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.Sanity.tau_two_two_three' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.Sanity.upperElement_mul_self' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.Sanity.upperElement_ne_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.Sanity.upperUnit_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.Sanity.wordMap_empty' depends on axioms: [propext, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.Sanity.wordMap_order_matters' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.Sanity.wordMap_two_letters' depends on axioms: [propext, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.Sanity.wordMap_wraps' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.Sanity.word_automata_extinction_law_applied' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.Sanity.word_automata_extinction_law_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.Sanity.word_length' depends on axioms: [propext]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.Sanity.word_sign_matters' depends on axioms: [propext]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.Sub.add_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.Sub.merge_first' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.Sub.pair_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.Sub.pair_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.Sub.pos'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.Sub.sum_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.Sub.sum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.Sub.sum_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.Sub.sum_pure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.T_anti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.T_gen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.T_gen0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.T_gen1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.T_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.T_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.T_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.T_one_le_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.T_to_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.T_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.Tracks.eq_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.Tracks.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.Tree.ev_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.Tree.ev_const' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.Tree.ev_gen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.Tree.ev_isOne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.Tree.ev_isZero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.Tree.ev_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.Tree.ev_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.Tree.ev_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.Tree.ev_trunc' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.Tree.mul_congr' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.ad_apply' depends on axioms: [propext, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.aeval_X_pow_sub' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.base_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.base_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.cast_mod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.cf_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.cf_ext' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.cf_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.cf_ι' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.choose_card_sub_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.corollary_basic_rules' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.corollary_two_site_power_rules' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.cost_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.cost_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.cost_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.cost_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.cost_improved' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.cost_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.cost_minPlus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.cost_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.cost_of_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.cost_strictMono' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.cost_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.crit_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.dl_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.dl_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.dl_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.dl_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.dl_newton' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.dl_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.dl_pow_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.dl_pow_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.dl_pow_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.dl_pow_newton' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.dl_pow_pt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.dl_pow_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.early_of_not_full' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.elim_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.elimination' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.ell_claim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.ell_commutators' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.ell_homog' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.ell_lift_congr' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.ell_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.ell_of_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.ell_of_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.engine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.eq_one_of_mem_deg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.erasesAt_mono' depends on axioms: [propext, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.erasesAt_of_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.erases_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.erases_example_three' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.erases_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.erases_four_growth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.erases_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.erases_of_cost' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.erases_of_growth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.erases_of_paths' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.erases_of_tau' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.erases_unitriangular' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.eventually_adm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.exists_cfg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.exists_der' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.exists_faster' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.exists_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.exists_inv_eq_pow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.exists_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.exists_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.exists_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.exists_root_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.exists_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.exists_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.exponentSum_append' depends on axioms: [propext]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.exponentSum_cons' depends on axioms: [propext]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.extinctionTime_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.extinctionTime_of_full' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.factor_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.finite_lists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.four_divides' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.growthRoot_spec' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.hfree_letters' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.homog_ad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.homog_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.homog_support' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.homog_ι' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.ideal_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.ideal_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.ideal_of_erased' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.inc_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.inc_mem_deg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.indexSum_append' depends on axioms: [propext]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.indexSum_cons' depends on axioms: [propext]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.inv_expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.isFull_powerWord_odd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.isFull_powerWord_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.isUnitriangular_inv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.isUnitriangular_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.isUnitriangular_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.iterate_powers' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.iterate_sg' depends on axioms: [propext, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.le_extinctionTime' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.le_of_ideal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.le_of_lt_tau' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.letter_expand' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.lift_ell_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.lift_eq_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.lift_pm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.limsup_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.lin_cons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.lin_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.linearIndependent_letters' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.list_adm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.list_adm_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.list_all_top' depends on axioms: [propext, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.list_lt_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.list_pure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.list_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.lowest_terms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.lt_of_tau_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.map_ad_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.map_add_sum' depends on axioms: [propext]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.mem_pathFil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.minPlus_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.minPlus_isLeast' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.minPlus_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.minPlus_le_pow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.minPlus_monotone' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.minPlus_of_lt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.minPlus_three_h' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.minPlus_unbounded' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.mul_J' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.mul_deg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.natAbs_sign' depends on axioms: [propext, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.newton_forward' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.newton_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.not_erases_example_three' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.not_erases_example_three_small' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.not_erases_example_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.not_erases_of_full' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.not_erases_of_not_dvd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.one_add_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.one_add_pow_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.one_add_pow_mem'' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.one_le_minPlus' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.pairSum_append' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.pairSum_cons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.part1_extinction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.part2_finite_p_groups' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.part2_universal_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.part3_one_group_decides' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.part3_tau_values' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.part4_rate_gap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.part5_four_divides' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.part6_example_three' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.part6_example_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.pm_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.pm_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.pm_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.pow_le_minPlus' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.pow_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.powerWord_sums' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.powers_erased' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.prod_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.pure_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.pure_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.recurrence_well_defined' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.replicate_sums' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.root_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.root_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.root_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.second_children' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.shf_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.shf_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.shf_pow_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.shf_pow_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.shift_le' depends on axioms: [propext, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.shift_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.shift_two' does not depend on any axioms
+'OneSmallMatrixGroupDecidesWordCellularAutomata.step_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.step_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.step_top_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.step_top_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.strict_inc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.strict_pm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.sub_add_index_lt' depends on axioms: [propext]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.sub_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.sub_index_lt' depends on axioms: [propext]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.sub_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.sub_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.sum_get' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.sum_getD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.tau_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.tau_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.tau_example_three' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.tau_example_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.tau_isLeast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.tau_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.tau_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.tau_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.three_le_minPlus' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.time_example_three_small' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.time_example_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.top_mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.tree_five' depends on axioms: [propext]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.two_le_pow' depends on axioms: [propext, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.universal_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.universal_poly' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.vl_sg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.wordMap_cons' depends on axioms: [propext, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.wordMap_nil' depends on axioms: [propext, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.wordMap_powerWord' depends on axioms: [propext, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.wordMap_powers' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.wordMap_three' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.wordPoly_cons' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.wordPoly_derivative' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.wordPoly_eval' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.wordPoly_expand' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.word_automata_extinction_law' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.word_expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.zpow_expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.zpow_natAbs_sign' depends on axioms: [propext, Quot.sound]
+'OneSmallMatrixGroupDecidesWordCellularAutomata.zshf_pow' depends on axioms: [propext, Quot.sound]
